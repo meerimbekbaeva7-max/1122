@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Каталог SIP-домов</title>
+<style>
+@font-face{font-family:IDisp;src:url(file:///usr/share/fonts/opentype/inter/InterDisplay-Black.otf);font-weight:900}
+@font-face{font-family:IDisp;src:url(file:///usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf);font-weight:800}
+@font-face{font-family:IDisp;src:url(file:///usr/share/fonts/opentype/inter/InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:IText;src:url(file:///usr/share/fonts/opentype/inter/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:IText;src:url(file:///usr/share/fonts/opentype/inter/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:IText;src:url(file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:IText;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf);font-weight:700}
+/* Print grid: A4 portrait, 14 mm safe margin, 6-column grid; palette: graphite ink, honey wood, warm paper */
+:root{--ink:#1d2127;--ink2:#4a5059;--wood:#c47f2e;--wood-d:#8f5a1c;--paper:#f7f2ea;--card:#ffffff;--line:#e6ddcf;--green:#25a35a}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#888;font-family:IText,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--paper);page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto}
+.pad{position:absolute;inset:14mm}
+h1,h2,h3{font-family:IDisp,sans-serif;letter-spacing:-.01em;line-height:1.02}
+.eyebrow{font-family:IDisp;font-weight:800;font-size:9pt;letter-spacing:.18em;text-transform:uppercase;color:var(--wood)}
+.folio{position:absolute;bottom:-6mm;left:0;right:0;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--ink2);letter-spacing:.06em}
+.folio b{color:var(--wood);font-weight:700}
+.img{background-size:cover;background-position:center;border-radius:3mm}
+.chip{display:inline-block;background:var(--card);border:.3mm solid var(--line);border-radius:10mm;padding:1.3mm 3.4mm;font-size:8.5pt;font-weight:600;margin:0 1.2mm 1.6mm 0}
+p{font-size:10pt;line-height:1.5;color:var(--ink2)}
+/* cover */
+.cover{background:#0f1116}
+.cover .bg{position:absolute;inset:0;background-size:cover;background-position:52% 40%}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.78) 0%,rgba(10,12,16,.15) 38%,rgba(10,12,16,.1) 60%,rgba(10,12,16,.88) 100%)}
+.cover .top{position:absolute;top:16mm;left:16mm;right:16mm;color:#fff}
+.cover h1{font-weight:900;font-size:46pt;color:#fff;margin-top:5mm}
+.cover h1 span{color:#f0b45a}
+.cover .sub{font-size:12.5pt;color:#e9e4dc;margin-top:4mm;max-width:150mm;line-height:1.45}
+.cover .bottom{position:absolute;left:16mm;right:16mm;bottom:16mm;display:flex;justify-content:space-between;align-items:flex-end;color:#fff}
+.stamp{background:#f0b45a;color:#1d1408;border-radius:4mm;padding:4mm 6mm;font-family:IDisp;font-weight:900;font-size:18pt;line-height:1;transform:rotate(-3deg)}
+.stamp small{display:block;font-family:IText;font-weight:600;font-size:8.5pt;margin-top:1.4mm;letter-spacing:.02em}
+.cover .list{font-size:10pt;line-height:1.7;color:#f1ede6}
+/* benefits */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.ben{background:var(--card);border-radius:3mm;padding:5mm;border:.3mm solid var(--line)}
+.ben .n{font-family:IDisp;font-weight:900;font-size:22pt;color:var(--wood);line-height:1}
+.ben h3{font-size:12.5pt;margin:2.4mm 0 1.6mm}
+.ben p{font-size:8.8pt;line-height:1.45}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:center;margin-top:6mm}
+.lay{display:flex;gap:3mm;align-items:center;margin-bottom:3mm}
+.sw{width:9mm;height:9mm;border-radius:1.6mm;flex:none;border:.3mm solid #d7cdbd}
+.lay b{display:block;font-size:10pt}.lay span{font-size:8.6pt;color:var(--ink2)}
+.total{margin-top:3mm;font-family:IDisp;font-weight:800;font-size:13pt}
+.total span{color:var(--wood)}
+/* steps */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.step{background:var(--card);border-radius:3mm;overflow:hidden;border:.3mm solid var(--line)}
+.step .ph{height:46mm;background-size:cover;background-position:center}
+.step .tx{padding:3.6mm 4.4mm 4.2mm;display:flex;gap:3.4mm}
+.step .num{font-family:IDisp;font-weight:900;font-size:20pt;color:var(--wood);line-height:1;width:9mm;flex:none}
+.step h3{font-size:11.5pt;margin-bottom:1mm}.step p{font-size:8.6pt;line-height:1.4}
+.step.wide{grid-column:span 2}.step.wide .ph{height:58mm}
+/* project page */
+.hero{height:118mm;border-radius:3mm;background-size:cover;background-position:center;position:relative}
+.hero .tag{position:absolute;left:5mm;top:5mm;background:rgba(15,17,22,.82);color:#fff;border-radius:2mm;padding:2mm 3.4mm;font-family:IDisp;font-weight:800;font-size:9pt;letter-spacing:.1em}
+.ptitle{display:flex;justify-content:space-between;align-items:flex-end;margin:6mm 0 4mm}
+.ptitle h2{font-weight:900;font-size:27pt}
+.ptitle .area{font-family:IDisp;font-weight:900;font-size:27pt;color:var(--wood);text-align:right;line-height:1}
+.ptitle .area small{display:block;font-family:IText;font-weight:600;font-size:8.5pt;color:var(--ink2);letter-spacing:.04em}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:5mm}
+.plan{height:78mm;border-radius:3mm;background-size:cover;background-position:center;border:.3mm solid var(--line)}
+.plans2{display:grid;grid-template-rows:1fr 1fr;gap:3mm;height:78mm}.plans2 .plan{height:auto}
+table{width:100%;border-collapse:collapse;font-size:9pt;font-variant-numeric:tabular-nums}
+td{padding:1.55mm 0;border-bottom:.3mm solid var(--line)}td:last-child{text-align:right;font-weight:600}
+tr.grp td{font-family:IDisp;font-weight:800;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--wood);padding-top:2.6mm;border-bottom:none}
+.price{margin-top:4mm;background:var(--ink);color:#fff;border-radius:3mm;padding:3.6mm 4.4mm;display:flex;justify-content:space-between;align-items:center}
+.price b{font-family:IDisp;font-weight:800;font-size:12pt}.price span{font-size:8.6pt;color:#d8d2c8}
+.price i{font-style:normal;background:#f0b45a;color:#1d1408;border-radius:2mm;padding:1.4mm 2.6mm;font-weight:700;font-size:8.5pt}
+.note{font-size:7.6pt;color:var(--ink2);margin-top:2.4mm}
+/* order */
+.order{display:grid;gap:3.2mm}
+.ord{display:flex;gap:4mm;align-items:flex-start;background:var(--card);border:.3mm solid var(--line);border-radius:3mm;padding:4mm 5mm}
+.ord .num{font-family:IDisp;font-weight:900;font-size:22pt;color:var(--wood);width:11mm;flex:none;line-height:1}
+.ord h3{font-size:12pt;margin-bottom:.8mm}.ord p{font-size:9pt}
+.rass{background:linear-gradient(135deg,#f0b45a,#d48b33);border-radius:4mm;padding:7mm;color:#1d1408;margin-bottom:6mm}
+.rass h2{font-weight:900;font-size:30pt}.rass p{color:#3a2508;font-size:10.5pt;margin-top:2mm;max-width:150mm}
+/* back */
+.back{background:#14171c;color:#fff}
+.back .bg{position:absolute;left:0;right:0;top:0;height:150mm;background-size:cover;background-position:center 60%}
+.back .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,28,.1),#14171c)}
+.back .ct{position:absolute;left:16mm;right:16mm;top:132mm}
+.back h2{font-size:30pt;font-weight:900}.back h2 span{color:#f0b45a}
+.cbox{margin-top:8mm;display:grid;gap:4mm}
+.cline{display:flex;align-items:center;gap:4mm;background:#1f242b;border-radius:3mm;padding:4.4mm 5mm}
+.cline .ic{width:11mm;height:11mm;border-radius:50%;display:grid;place-items:center;font-family:IDisp;font-weight:900;font-size:10pt;flex:none}
+.cline small{display:block;color:#a9b0ba;font-size:8pt;letter-spacing:.08em;text-transform:uppercase}
+.cline b{font-family:IDisp;font-weight:800;font-size:15pt;letter-spacing:.02em}
+.fill{color:#6f7782}
+</style></head><body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="bg" style="background-image:url(img/barnhouse_night.jpg)"></div><div class="shade"></div>
+  <div class="top">
+    <div class="eyebrow" style="color:#f0b45a">Каталог проектов · 2026</div>
+    <h1>Дома из<br><span>SIP-панелей</span></h1>
+    <p class="sub">Тёплые и надёжные дома под ключ — быстро, аккуратно и по доступной цене. Строим в Бишкеке.</p>
+  </div>
+  <div class="bottom">
+    <div class="list">✓ 5 готовых проектов<br>✓ Индивидуальная планировка<br>✓ Договор и сроки</div>
+    <div class="stamp">Есть рассрочка<small>Бөлүп төлөө бар</small></div>
+  </div>
+</section>
+
+<!-- 2. WHY SIP -->
+<section class="page"><div class="pad">
+  <div class="eyebrow">Технология</div>
+  <h2 style="font-size:30pt;font-weight:900;margin:2mm 0 3mm">Почему SIP-дом?</h2>
+  <p style="max-width:160mm;margin-bottom:6mm">SIP-панель — это готовый «бутерброд» из двух прочных плит OSB и утеплителя между ними. Из таких панелей, как из конструктора, собирают стены, перекрытия и крышу.</p>
+  <div class="grid3">
+    <div class="ben"><div class="n">01</div><h3>Тёплый</h3><p>Утеплитель внутри каждой стены: дом быстро прогревается и меньше тратит на отопление зимой.</p></div>
+    <div class="ben"><div class="n">02</div><h3>Быстрый</h3><p>Стены и крыша собираются за считанные недели. Без долгого «мокрого» строительства.</p></div>
+    <div class="ben"><div class="n">03</div><h3>Лёгкий</h3><p>Небольшой вес дома — не нужен массивный и дорогой фундамент.</p></div>
+    <div class="ben"><div class="n">04</div><h3>Ровные стены</h3><p>Заводские панели дают ровную геометрию — отделка проще и дешевле.</p></div>
+    <div class="ben"><div class="n">05</div><h3>Прочный</h3><p>Панели работают как единая жёсткая оболочка дома и уверенно держат нагрузки.</p></div>
+    <div class="ben"><div class="n">06</div><h3>Доступный</h3><p>Экономия на фундаменте, сроках и отоплении. Есть рассрочка.</p></div>
+  </div>
+  <div class="layers">
+    <div class="img" style="height:78mm;background-image:url(img/panel_layers.jpg);background-position:50% 52%;background-size:150%"></div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:3mm">Из чего состоит панель</div>
+      <div class="lay"><div class="sw" style="background:#c79a5b"></div><div><b>OSB-3 плита — 12 мм</b><span>снаружи: прочность и жёсткость</span></div></div>
+      <div class="lay"><div class="sw" style="background:#f4f6f2"></div><div><b>Пенополистирол — 150 мм</b><span>держит тепло, не боится влаги</span></div></div>
+      <div class="lay"><div class="sw" style="background:#c79a5b"></div><div><b>OSB-3 плита — 12 мм</b><span>внутри: ровная основа под отделку</span></div></div>
+      <div class="total">Толщина стены: <span>174 мм</span></div>
+    </div>
+  </div>
+  <div class="folio"><span>Дома из SIP-панелей</span><span><b>02</b></span></div>
+</div></section>
+
+<!-- 3. PROCESS -->
+<section class="page"><div class="pad">
+  <div class="eyebrow">Как мы строим</div>
+  <h2 style="font-size:30pt;font-weight:900;margin:2mm 0 6mm">Этапы строительства</h2>
+  <div class="steps">
+    <div class="step"><div class="ph" style="background-image:url(img/build_0.7.jpg)"></div><div class="tx"><div class="num">1</div><div><h3>Фундамент</h3><p>Лёгкая плита, лента или сваи — подбираем под грунт и проект.</p></div></div></div>
+    <div class="step"><div class="ph" style="background-image:url(img/build_3.6.jpg)"></div><div class="tx"><div class="num">2</div><div><h3>Стены из SIP-панелей</h3><p>Собираем коробку дома из готовых панелей — быстро и точно.</p></div></div></div>
+    <div class="step"><div class="ph" style="background-image:url(img/build_7.6.jpg)"></div><div class="tx"><div class="num">3</div><div><h3>Крыша</h3><p>Утеплённая кровля из SIP-панелей и металлического покрытия.</p></div></div></div>
+    <div class="step"><div class="ph" style="background-image:url(img/build_9.8.jpg)"></div><div class="tx"><div class="num">4</div><div><h3>Окна, двери, фасад</h3><p>Ставим окна и двери, делаем фасад и отделку по вашему выбору.</p></div></div></div>
+    <div class="step wide"><div class="ph" style="background-image:url(img/build_13.jpg)"></div><div class="tx"><div class="num">5</div><div><h3>Готовый тёплый дом</h3><p>Сдаём дом под ключ по договору. Вы заезжаете и живёте.</p></div></div></div>
+  </div>
+  <div class="folio"><span>Дома из SIP-панелей</span><span><b>03</b></span></div>
+</div></section>
+
+<!-- 4. PROJECT 75 -->
+<section class="page"><div class="pad">
+  <div class="hero" style="background-image:url(img/house75_facade.jpg)"><div class="tag">ПРОЕКТ 01</div></div>
+  <div class="ptitle"><div><div class="eyebrow">Одноэтажный · с верандой</div><h2>«Горный 75»</h2></div><div class="area">75 м²<small>10 × 7,5 м</small></div></div>
+  <div class="two">
+    <div class="plan" style="background-image:url(img/house75_plan.jpg)"></div>
+    <div><table>
+      <tr class="grp"><td colspan="2">Помещения</td></tr>
+      <tr><td>Кухня-столовая (панорама)</td><td>20,0 м²</td></tr><tr><td>Спальня</td><td>16,2 м²</td></tr><tr><td>Зал</td><td>15,3 м²</td></tr>
+      <tr><td>Прихожая</td><td>7,0 м²</td></tr><tr><td>Санузел</td><td>6,4 м²</td></tr>
+      <tr class="grp"><td colspan="2">Конструкция</td></tr>
+      <tr><td>Фундамент</td><td>винтовые сваи</td></tr><tr><td>Крыша</td><td>шатровая, металл</td></tr><tr><td>Веранда</td><td>7,6 × 2,6 м</td></tr>
+    </table></div>
+  </div>
+  <div class="price"><div><b>Стоимость — по запросу</b><br><span>Рассчитаем смету под ваш участок</span></div><i>Рассрочка</i></div>
+  <div class="folio"><span>Дома из SIP-панелей</span><span><b>04</b></span></div>
+</div></section>
+
+<!-- 5. BARNHOUSE -->
+<section class="page"><div class="pad">
+  <div class="hero" style="background-image:url(img/barnhouse_facade.jpg)"><div class="tag">ПРОЕКТ 02</div></div>
+  <div class="ptitle"><div><div class="eyebrow">Барнхаус · 2 этажа</div><h2>«Барнхаус 90»</h2></div><div class="area">≈ 90 м²<small>7 × 7,6 м</small></div></div>
+  <div class="two">
+    <div class="plans2"><div class="plan" style="background-image:url(img/barnhouse_f1.jpg)"></div><div class="plan" style="background-image:url(img/barnhouse_f2.jpg)"></div></div>
+    <div><table>
+      <tr class="grp"><td colspan="2">1 этаж</td></tr>
+      <tr><td>Кухня-гостиная</td><td>24,7 м²</td></tr><tr><td>Спальня</td><td>10,6 м²</td></tr><tr><td>Санузел</td><td>3,3 м²</td></tr><tr><td>Котельная</td><td>2,7 м²</td></tr>
+      <tr class="grp"><td colspan="2">2 этаж</td></tr>
+      <tr><td>Спальни (3)</td><td>8,3 / 8,3 / 13,1 м²</td></tr><tr><td>Санузел</td><td>3,4 м²</td></tr><tr><td>Холл</td><td>8,1 м²</td></tr>
+      <tr><td>Крыша</td><td>двускатная 50°</td></tr>
+    </table></div>
+  </div>
+  <div class="price"><div><b>Стоимость — по запросу</b><br><span>Фасад из сосны · терраса на всю ширину</span></div><i>Рассрочка</i></div>
+  <div class="folio"><span>Дома из SIP-панелей</span><span><b>05</b></span></div>
+</div></section>
+
+<!-- 6. PROJECT 100 -->
+<section class="page"><div class="pad">
+  <div class="hero" style="background-image:url(img/house100_facade.jpg)"><div class="tag">ПРОЕКТ 03</div></div>
+  <div class="ptitle"><div><div class="eyebrow">Одноэтажный · для семьи</div><h2>«Семейный 100»</h2></div><div class="area">100 м²<small>12,5 × 8 м</small></div></div>
+  <div class="two">
+    <div class="plan" style="background-image:url(img/house100_plan.jpg)"></div>
+    <div><table>
+      <tr class="grp"><td colspan="2">Помещения</td></tr>
+      <tr><td>Зал</td><td>20,3 м²</td></tr><tr><td>Спальня</td><td>16,3 м²</td></tr><tr><td>Кухня-столовая</td><td>14,4 м²</td></tr>
+      <tr><td>Детские (2)</td><td>8,4 + 8,4 м²</td></tr><tr><td>Коридор</td><td>8,3 м²</td></tr><tr><td>Санузел</td><td>6,1 м²</td></tr><tr><td>Прихожая</td><td>5,8 м²</td></tr>
+      <tr class="grp"><td colspan="2">Конструкция</td></tr>
+      <tr><td>Фундамент · крыша</td><td>лента · шатровая</td></tr>
+    </table></div>
+  </div>
+  <div class="price"><div><b>Стоимость — по запросу</b><br><span>Кирпичный фасад · крыльцо с навесом</span></div><i>Рассрочка</i></div>
+  <div class="folio"><span>Дома из SIP-панелей</span><span><b>06</b></span></div>
+</div></section>
+
+<!-- 7. PROJECT 150 -->
+<section class="page"><div class="pad">
+  <div class="hero" style="background-image:url(img/house150_facade.jpg)"><div class="tag">ПРОЕКТ 04</div></div>
+  <div class="ptitle"><div><div class="eyebrow">Хай-тек · панорамные окна</div><h2>«Хай-тек 150»</h2></div><div class="area">150 м²<small>15 × 10 м</small></div></div>
+  <div class="two">
+    <div class="plan" style="background-image:url(img/house150_plan.jpg)"></div>
+    <div><table>
+      <tr class="grp"><td colspan="2">Помещения</td></tr>
+      <tr><td>Зал 5 × 8 м</td><td>39,4 м²</td></tr><tr><td>Кухня-столовая</td><td>17,2 м²</td></tr><tr><td>Спальня родителей</td><td>15,2 м²</td></tr>
+      <tr><td>Гардеробная · санузел</td><td>4,8 · 5,7 м²</td></tr><tr><td>Спальни (2)</td><td>12,1 + 12,3 м²</td></tr><tr><td>Санузел 2</td><td>4,1 м²</td></tr>
+      <tr><td>Прихожая · коридор</td><td>9,6 · 8,9 м²</td></tr><tr><td>Котельная</td><td>3,8 м²</td></tr>
+    </table></div>
+  </div>
+  <div class="price"><div><b>Стоимость — по запросу</b><br><span>Плоская кровля · терраса под навесом</span></div><i>Рассрочка</i></div>
+  <div class="folio"><span>Дома из SIP-панелей</span><span><b>07</b></span></div>
+</div></section>
+
+<!-- 8. COTTAGE -->
+<section class="page"><div class="pad">
+  <div class="hero" style="background-image:url(img/frame3d_facade.jpg)"><div class="tag">ПРОЕКТ 05</div></div>
+  <div class="ptitle"><div><div class="eyebrow">2 этажа · компактный участок</div><h2>«Коттедж 7,5 × 5»</h2></div><div class="area">75 м²<small>37,5 м² × 2</small></div></div>
+  <div class="two">
+    <div class="plans2"><div class="plan" style="background-image:url(img/frame3d_sip.jpg)"></div><div class="plan" style="background-image:url(img/frame3d_frame.jpg)"></div></div>
+    <div><table>
+      <tr class="grp"><td colspan="2">Характеристики</td></tr>
+      <tr><td>Этажность</td><td>2 этажа</td></tr><tr><td>Высота этажа</td><td>2,7 м</td></tr><tr><td>Каркас</td><td>стальной + SIP</td></tr>
+      <tr><td>Колонны</td><td>200 × 200 мм</td></tr><tr><td>Балкон</td><td>3,4 × 1,3 м</td></tr><tr><td>Фундамент</td><td>столбчатый</td></tr>
+      <tr><td>Окна</td><td>панорамные</td></tr><tr><td>Крыша</td><td>плоская</td></tr>
+    </table><p class="note">Сверху — SIP-оболочка, снизу — стальной каркас.</p></div>
+  </div>
+  <div class="price"><div><b>Стоимость — по запросу</b><br><span>Деревянный фасад · балкон</span></div><i>Рассрочка</i></div>
+  <div class="folio"><span>Дома из SIP-панелей</span><span><b>08</b></span></div>
+</div></section>
+
+<!-- 9. INSTALMENT + ORDER -->
+<section class="page"><div class="pad">
+  <div class="rass"><div class="eyebrow" style="color:#3a2508">Удобная оплата</div><h2>Есть рассрочка</h2><p>Начните строить уже сейчас — оплачивайте дом частями. Условия рассрочки подберём индивидуально под ваш бюджет.</p></div>
+  <div class="eyebrow">Как заказать дом</div>
+  <h2 style="font-size:24pt;font-weight:900;margin:2mm 0 5mm">5 простых шагов</h2>
+  <div class="order">
+    <div class="ord"><div class="num">1</div><div><h3>Напишите в WhatsApp</h3><p>Расскажите, какой дом хотите и где ваш участок.</p></div></div>
+    <div class="ord"><div class="num">2</div><div><h3>Выбор проекта и смета</h3><p>Подберём проект из каталога или изменим планировку под вас. Посчитаем стоимость.</p></div></div>
+    <div class="ord"><div class="num">3</div><div><h3>Договор и рассрочка</h3><p>Фиксируем цену, сроки и график оплаты в договоре.</p></div></div>
+    <div class="ord"><div class="num">4</div><div><h3>Строительство</h3><p>Делаем фундамент, собираем дом из SIP-панелей, держим вас в курсе с фото и видео.</p></div></div>
+    <div class="ord"><div class="num">5</div><div><h3>Сдача дома</h3><p>Принимаете готовый тёплый дом и заезжаете.</p></div></div>
+  </div>
+  <div class="price" style="margin-top:7mm;background:#25a35a;padding:5mm 6mm"><div><b style="font-size:15pt">Напишите в WhatsApp</b><br><span style="color:#e6f7ec">Ответим, подберём проект и посчитаем стоимость</span></div><b style="font-size:15pt">+996 ___ ___ ___</b></div>
+  <div class="folio"><span>Дома из SIP-панелей</span><span><b>09</b></span></div>
+</div></section>
+
+<!-- 10. BACK -->
+<section class="page back">
+  <div class="bg" style="background-image:url(img/house150_night.jpg)"></div>
+  <div class="ct">
+    <div class="eyebrow" style="color:#f0b45a">Свяжитесь с нами</div>
+    <h2>Построим ваш дом<br><span>по доступной цене</span></h2>
+    <div class="cbox">
+      <div class="cline"><div class="ic" style="background:var(--green)">WA</div><div><small>WhatsApp</small><b class="fill">+996 ___ ___ ___</b></div></div>
+      <div class="cline"><div class="ic" style="background:#d6336c">IG</div><div><small>Instagram</small><b class="fill">@__________</b></div></div>
+      <div class="cline"><div class="ic" style="background:#f0b45a;color:#1d1408">Адр</div><div><small>Адрес / производство</small><b class="fill">г. Бишкек, ____________</b></div></div>
+    </div>
+    <p style="color:#a9b0ba;margin-top:7mm;font-size:8.6pt">Изображения в каталоге — 3D-визуализации проектов. Планировку, фасад и отделку можно изменить под ваш участок и бюджет.</p>
+  </div>
+</section>
+</body></html>
