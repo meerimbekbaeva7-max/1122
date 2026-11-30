@@ -23,6 +23,7 @@ for key,name,area,dims,lines,photo,plans,cx in P:
     for i,l in enumerate(lines):
         y=812+i*50;d.ellipse([56,y-8,72,y+8],fill=(196,127,46));d.text((88,y),l,font=f('Inter-SemiBold.otf',33),fill=(40,44,50),anchor='lm')
     d.rectangle([0,S-80,S,S],fill=DARK);phone(d,S/2-215,S-40,24);d.text((S/2+25,S-38),'0502 405 405',font=f('InterDisplay-ExtraBold.otf',42),fill=(255,255,255),anchor='mm')
+    lg=Image.open('/home/user/1122/catalog/img/logo_dvorpro.png').convert('RGBA').resize((150,150),Image.LANCZOS);card.paste(lg,(S-184,30),lg)
     card.save(f'{key}_2_kartochka.jpg',quality=92)
     # plan(s)
     if len(plans)==1:
@@ -34,5 +35,6 @@ for key,name,area,dims,lines,photo,plans,cx in P:
     d=ImageDraw.Draw(pl,'RGBA');d.rounded_rectangle([30,30,330,96],18,fill=(15,17,22,215));d.text((180,63),'SIP-КАРКАС' if 'frame3d' in plans[0][0] else 'ПЛАНИРОВКА',font=f('InterDisplay-ExtraBold.otf',32),fill=(255,255,255),anchor='mm')
     if len(plans)==2:
         for i,t in enumerate(['1 этаж','2 этаж']):d.rounded_rectangle([S-190,30+i*(S//2+6),S-30,90+i*(S//2+6)],16,fill=GOLD+(255,));d.text((S-110,60+i*(S//2+6)),t,font=f('InterDisplay-ExtraBold.otf',30),fill=(29,20,8),anchor='mm')
+    lg=Image.open('/home/user/1122/catalog/img/logo_dvorpro.png').convert('RGBA').resize((120,120),Image.LANCZOS);pl.paste(lg,(S-150,S-150),lg)
     pl.save(f'{key}_3_planirovka.jpg',quality=92)
 print('ok')
