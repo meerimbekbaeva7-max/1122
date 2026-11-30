@@ -172,7 +172,7 @@ function bar(parent,a,b,s=.07,mat=M.frame,d=.14){const A=new THREE.Vector3(...a)
  m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());m.castShadow=true;parent.add(m);return m;}
 
 // ---------- dimensions ----------
-const FL=.5,H1=2.8,F2=FL+3.0,KNEE=1.0,XO=3.5,ZO=3.8,T=.25,TAN=Math.tan(50*Math.PI/180);
+const FL=.5,H1=2.8,F2=FL+3.0,KNEE=2.0,XO=3.5,ZO=3.8,T=.25,TAN=Math.tan(50*Math.PI/180);
 const E=F2+KNEE;                          // top of side walls
 const roofY=x=>E+(XO-Math.abs(x))*TAN;    // roof line on the gable
 const RIDGE=roofY(0);
