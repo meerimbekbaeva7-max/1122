@@ -133,6 +133,8 @@ const WOODS={honey:{name:'Медовая сосна (как на фото)',ui:'
  light:{name:'Светлое дерево',ui:'#d9bd94',tex:boards(['#dcc099','#d3b58c','#e2c8a3','#cfb087'],'rgba(130,95,55,.2)')},
  walnut:{name:'Орех',ui:'#7a5236',tex:boards(['#7a5236','#6e4a30','#835a3d','#68452d'],'rgba(30,15,5,.3)')},
  graphite:{name:'Графитовая доска',ui:'#45484c',tex:boards(['#45484c','#3e4145','#4b4e52','#404347'],'rgba(0,0,0,.25)')}};
+const profTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#2a2d31';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=64){const gr=g.createLinearGradient(x,0,x+64,0);
+ gr.addColorStop(0,'#2a2d31');gr.addColorStop(.12,'#3a3e44');gr.addColorStop(.3,'#3a3e44');gr.addColorStop(.42,'#1f2125');gr.addColorStop(.6,'#2a2d31');gr.addColorStop(1,'#2a2d31');g.fillStyle=gr;g.fillRect(x,0,64,h);}},[1/.8,1/.8]);
 const seamTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#2f3237';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=64){g.fillStyle='#43474d';g.fillRect(x,0,6,h);g.fillStyle='#24272b';g.fillRect(x+6,0,3,h);}},[2,1]);
 const parquetTex=ctex(512,512,(g,w,h)=>{for(let x=0;x<w;x+=64)for(let y=-((x/64)%3)*90;y<h;y+=260){g.fillStyle=['#cfae84','#c6a47a','#d8b98f','#c9a87d'][(x/64+(y>0?1:0))%4];g.fillRect(x,y,62,256);}g.fillStyle='rgba(90,60,30,.25)';for(let x=62;x<w;x+=64)g.fillRect(x,0,2,h);},[3,3]);
 const porcTex=ctex(512,512,(g,w,h)=>{g.fillStyle='#d3d1cc';g.fillRect(0,0,w,h);for(let i=0;i<3000;i++){g.fillStyle=`rgba(${150+rnd(i)*60|0},${150+rnd(i)*60|0},${148+rnd(i)*60|0},.25)`;g.fillRect(rnd(i+1)*w,rnd(i+2)*h,2,2);}g.fillStyle='#a9a7a2';g.fillRect(0,0,w,2);g.fillRect(0,0,2,h);g.fillRect(0,h/2,w,2);},[1/1.2,1/1.2]);
@@ -149,7 +151,7 @@ const M={wood:cm({map:WOODS.honey.tex,bumpMap:WOODS.honey.tex,bumpScale:1.2,roug
  frame:cm({color:'#3a3d42',roughness:.35,metalness:.5}),graph:cm({color:'#2c2f34',roughness:.4,metalness:.5}),
  glass:new THREE.MeshPhysicalMaterial({color:'#8297a3',roughness:.02,metalness:.1,opacity:.32,transparent:true,envMapIntensity:2.2,clearcoat:1,clippingPlanes:[clip],side:THREE.DoubleSide}),
  curtain:cm({color:'#f1e6d2',roughness:.95,transparent:true,opacity:.85,side:THREE.DoubleSide,emissive:'#ffcf8a',emissiveIntensity:0}),
- roof:cm({map:seamTex,roughness:.38,metalness:.55,side:THREE.DoubleSide}),
+ roof:cm({map:seamTex,roughness:.38,metalness:.55,side:THREE.DoubleSide}),metal:cm({map:profTex,bumpMap:profTex,bumpScale:3,roughness:.42,metalness:.5,side:THREE.DoubleSide}),
  parquet:new THREE.MeshStandardMaterial({map:parquetTex,roughness:.45,envMapIntensity:.6}),porc:new THREE.MeshStandardMaterial({map:porcTex,roughness:.3,envMapIntensity:.8}),
  slab:cm({color:'#c4c1ba',roughness:.9}),plinth:new THREE.MeshStandardMaterial({color:'#3d3f42',roughness:.7}),conc:new THREE.MeshStandardMaterial({map:concTex,roughness:.9}),
  grass:new THREE.MeshStandardMaterial({map:grassTex,roughness:1}),deck:new THREE.MeshStandardMaterial({map:deckTex,roughness:.7}),
@@ -290,7 +292,7 @@ put(L2,2.6,.5,.9,.5,.45,'#b49a7c',F2);
 const roomLights=[[0,2,FL+2.4],[1.8,.3,FL+2.4],[-1.6,-2.3,FL+2.4],[-1.8,2.4,F2+2.2],[1.8,2.4,F2+2.2],[-1.0,-2.4,F2+2.2],[1.0,0,F2+2.2]].map(([x,z,y])=>{const l=new THREE.PointLight('#ffcf94',0,8,1.6);l.position.set(x,y,z);scene.add(l);return l;});
 
 // ---------- steep gable roof (50°), graphite standing seam, wooden soffit with string lights ----------
-const OVS=.35,OVF=.6,OVB=.4,EAV=E-OVS*TAN,ZF=ZO+OVF,ZB=-ZO-OVB,SLL=Math.hypot(XO+OVS,RIDGE-EAV),TH=.22;
+const OVS=.05,OVF=.18,OVB=.12,EAV=E-OVS*TAN,ZF=ZO+OVF,ZB=-ZO-OVB,SLL=Math.hypot(XO+OVS,RIDGE-EAV),TH=.22;
 function poly(pts,uvs,mat,parent=ROOF){const g=new THREE.BufferGeometry();const Pp=[],U=[];for(let i=1;i<pts.length-1;i++)for(const k of[0,i,i+1]){Pp.push(...pts[k]);U.push(...uvs[k]);}
  g.setAttribute('position',new THREE.Float32BufferAttribute(Pp,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;parent.add(m);return m;}
 for(const s of[-1,1]){const xe=s*(XO+OVS);
@@ -300,13 +302,9 @@ for(const s of[-1,1]){const xe=s*(XO+OVS);
  // rake fascia (front & back) and eave fascia
  for(const z of[ZF,ZB])poly([[xe,EAV,z],[0,RIDGE,z],[0,RIDGE-TH,z],[xe,EAV-TH,z]],[[0,0],[1,0],[1,.1],[0,.1]],M.graph);
  box(ROOF,.06,TH,ZF-ZB,xe,EAV-TH/2,(ZF+ZB)/2,M.graph);
- const gut=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,ZF-ZB,10),M.graph);gut.rotation.x=Math.PI/2;gut.position.set(xe+s*.07,EAV-.12,(ZF+ZB)/2);ROOF.add(gut);
- for(const z of[ZO-.15,-ZO+.15]){const dp=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,EAV-.2,10),M.graph);dp.position.set(s*(XO+.12),(EAV-.2)/2+.1,z);bld.add(dp);}}
+ }
 box(ROOF,.12,.1,ZF-ZB+.04,0,RIDGE+.03,(ZF+ZB)/2,M.graph);
-// string lights under the front overhang, following both rakes
-const bulbs=[];const wireM=new THREE.MeshStandardMaterial({color:'#1a1a1a'});
-for(const s of[-1,1]){for(let k=0;k<=9;k++){const t=k/9,x=s*(XO+.1)*(1-t),y=EAV-TH-.05+(RIDGE-EAV)*(1-Math.abs(x)/(XO+OVS))-.0;const z=ZO+.32;
- const yy=roofY(x)-TH-.18;box(ROOF,.008,.12,.008,x,yy+.06,z,wireM,false);const b=new THREE.Mesh(new THREE.SphereGeometry(.055,12,8),M.bulb);b.position.set(x,yy-.04,z);ROOF.add(b);bulbs.push(b);}}
+const bulbs=[];
 const facadeGlow=[[-1.8,FL+2.2,ZO+1.4],[1.8,FL+2.2,ZO+1.4],[0,RIDGE-2.2,ZO+1.0]].map(p=>{const l=new THREE.PointLight('#ffbf73',0,9,1.6);l.position.set(...p);scene.add(l);return l;});
 
 // ---------- front deck on concrete blocks ----------
@@ -327,7 +325,7 @@ function flyTo(pos,tgt,k=portrait()?1.8:1){const t=new THREE.Vector3(...tgt),p=n
  if(reduce){cam.position.copy(p);ctl.target.copy(t);return;}tween={st:performance.now(),p0:cam.position.clone(),p1:p,q0:ctl.target.clone(),q1:t};}
 const VIEWS={facade:[[8,4.6,20],[0,4.0,0]],f1:[[2,11,8],[0,FL,0]],f2:[[2,14,8],[0,F2,0]]};
 cam.position.set(...VIEWS.facade[0]);ctl.target.set(...VIEWS.facade[1]);if(portrait())cam.position.sub(ctl.target).multiplyScalar(1.8).add(ctl.target);
-const LEG={facade:`<b>Барнхаус как на фото:</b> фасад из медовой сосны, крутая двускатная крыша 50° из графитового металла, огромные окна в пол, на втором этаже — окна по форме крыши, подшивка свеса с гирляндой и терраса на всю ширину. Нажмите луну — вечерний вид.`,
+const LEG={facade:`<b>Барнхаус как на фото:</b> фасад из медовой сосны, крутая графитовая крыша без свесов, как у амбара, огромные окна в пол, на втором этаже — окна по форме крыши, терраса на всю ширину. Нажмите луну — вечерний вид.`,
  f1:'<b>1 этаж ≈ 46 м²:</b> кухня-гостиная с лестницей на второй этаж и выходом на террасу, спальня, санузел с душем, котельная. Выберите комнату или нажмите на пол.',
  f2:'<b>2 этаж ≈ 41 м²:</b> три спальни под высоким потолком по скату крыши, санузел и холл с ограждением у лестницы.'};
 let mode='facade',selR=null,eye=false;
