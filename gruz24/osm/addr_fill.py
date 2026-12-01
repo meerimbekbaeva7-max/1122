@@ -92,6 +92,13 @@ def build(bc, roads, box, proj):
         if par is not None and n % 2 != par: n += 1
         if n <= 0: continue
         est.append((x, y, nm, str(n)))
+    # drop estimates that repeat a real number of that street, and keep one building per estimated number
+    realset = {(r[2], r[3].lower()) for r in real}; best = {}
+    for x, y, nm, hn in est:
+        if (nm, hn) in realset: continue
+        k = (nm, hn)
+        if k not in best: best[k] = (x, y, nm, hn)
+    est = list(best.values())
     streets = sorted({r[2] for r in real} | {e[2] for e in est}); si = {s: i for i, s in enumerate(streets)}
     A = []
     for x, y, street, hn, pl in real: A += [x, y, si[street], hn, 0]
