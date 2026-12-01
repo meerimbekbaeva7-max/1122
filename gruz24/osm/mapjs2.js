@@ -1,6 +1,6 @@
 // ---------- map of Kyrgyzstan (OpenStreetMap): 7 oblasts, cities, roads; Bishkek with buildings; canvas, 2GIS style ----------
 const cvs=$('#map'),ctx=cvs.getContext('2d'),ovl=$('#ovl'),octx=ovl.getContext('2d');
-let MD=null,GRID=null,GRIDC=null,ADJ=null,NODES=null,BLD=null;const CELL=400,CELLC=40000;
+let MD=null,GRID=null,GRIDC=null,ADJ=null,NODES=null,BLD=null,ADR=null;const CELL=400,CELLC=40000;
 const LL=(lat,lon)=>({x:(lon-69.2)*111320*Math.cos(41.3*Math.PI/180),y:(43.3-lat)*110540});
 const QUARRY=[['Карьер «Сокулук»',42.795,74.30],['Карьер «Кант»',42.86,74.86],['Склад «Аламедин»',42.842,74.672],['Карьер «Ош»',40.47,72.70],['Карьер «Джалал-Абад»',40.905,72.985],
  ['Карьер «Каракол»',42.47,78.30],['Карьер «Нарын»',41.425,75.90],['Карьер «Талас»',42.525,72.15],['Карьер «Баткен»',40.055,70.75],['Карьер «Токмок»',42.84,75.25]].map(([n,a,b])=>({n,...LL(a,b)}));
@@ -14,8 +14,16 @@ function bboxOf(a,o){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=o;i<a.length;i+
 function index(){GRID=new Map();GRIDC=new Map();const put=(kind,i,bb)=>{const big=(bb[2]-bb[0])>4000||(bb[3]-bb[1])>4000,G=big?GRIDC:GRID,CS=big?CELLC:CELL;for(let gx=Math.floor(bb[0]/CS);gx<=Math.floor(bb[2]/CS);gx++)for(let gy=Math.floor(bb[1]/CS);gy<=Math.floor(bb[3]/CS);gy++){const k=gx+','+gy;let c=G.get(k);if(!c)G.set(k,c={r:[],b:[],w:[],g:[]});c[kind].push(i)}};
  MD.roads.forEach((r,i)=>put('r',i,r.bb=bboxOf(r,2)));MD.obl.forEach(o=>{o.bb=bboxOf(o,1);let sx=0,sy=0,n=0;for(let i=1;i<o.length;i+=2){sx+=o[i];sy+=o[i+1];n++}o.c=[sx/n,sy/n]});MD.water.forEach((w,i)=>put('w',i,w.bb=bboxOf(w,2)));MD.green.forEach((g,i)=>put('g',i,g.bb=bboxOf(g,0)));
  const n=MD.graph.n,e=MD.graph.e;NODES=n;ADJ=Array.from({length:n.length/2},()=>[]);for(let i=0;i<e.length;i+=4){ADJ[e[i]].push(e[i+1],e[i+2]);ADJ[e[i+1]].push(e[i],e[i+2])}}
+function indexAddr(){const A=ADR.a;ADR.n=A.length/4;ADR.norm=ADR.s.map(normSt);for(let i=0;i<ADR.n;i++){const k=Math.floor(A[4*i]/CELL)+','+Math.floor(A[4*i+1]/CELL);let c=GRID.get(k);if(!c)GRID.set(k,c={r:[],b:[],w:[],g:[]});(c.a||(c.a=[])).push(i)}dirty=true}
+const normSt=t=>(' '+t.toLowerCase().replace(/ё/g,'е')+' ').replace(/[.,]/g,' ').replace(/ (улица|ул|проспект|пр-т|пр|переулок|пер|бульвар|б-р|микрорайон|мкр|көчөсү|кочосу) /g,' ').replace(/\s+/g,' ').trim();
+function addrAt(x,y){if(!ADR)return null;let best=-1,bd=40*40;const gx=Math.floor(x/CELL),gy=Math.floor(y/CELL),A=ADR.a;for(let a=gx-1;a<=gx+1;a++)for(let b=gy-1;b<=gy+1;b++){const c=GRID.get(a+','+b);if(!c||!c.a)continue;for(const i of c.a){const d=(A[4*i]-x)**2+(A[4*i+1]-y)**2;if(d<bd){bd=d;best=i}}}return best<0?null:best}
+const addrName=i=>ADR.s[ADR.a[4*i+2]]+', '+ADR.a[4*i+3];
+function searchAddr(q){if(!ADR)return[];const t=normSt(q),m=t.match(/^(.*?)\s*(\d+[а-яa-z]?(?:\/\d+)?)?$/);const sq=(m&&m[1]||'').trim(),nq=(m&&m[2]||'').toLowerCase();if(sq.length<2)return[];
+ const sts=new Set();ADR.norm.forEach((n,i)=>{if(n.includes(sq))sts.add(i)});const out=[],A=ADR.a;for(let i=0;i<ADR.n&&out.length<6;i++){if(!sts.has(A[4*i+2]))continue;const num=String(A[4*i+3]).toLowerCase();if(nq?num===nq:/^\d+$/.test(num)&&+num<=6)out.push(i)}
+ if(out.length<6&&nq)for(let i=0;i<ADR.n&&out.length<6;i++){if(sts.has(A[4*i+2])&&String(A[4*i+3]).toLowerCase().startsWith(nq)&&!out.includes(i))out.push(i)}return out}
 function indexBld(){BLD.forEach((b,i)=>{b.bb=bboxOf(b,1);for(let gx=Math.floor(b.bb[0]/CELL);gx<=Math.floor(b.bb[2]/CELL);gx++)for(let gy=Math.floor(b.bb[1]/CELL);gy<=Math.floor(b.bb[3]/CELL);gy++){const k=gx+','+gy;let c=GRID.get(k);if(!c)GRID.set(k,c={r:[],b:[],w:[],g:[]});c.b.push(i)}});dirty=true}
 function visible(kind){const w2=CW/2/V.s,h2=CH/2/V.s,x0=V.cx-w2,x1=V.cx+w2,y0=V.cy-h2,y1=V.cy+h2,out=new Set();
+ if(kind==='a'){for(let gx=Math.floor(x0/CELL);gx<=Math.floor(x1/CELL);gx++)for(let gy=Math.floor(y0/CELL);gy<=Math.floor(y1/CELL);gy++){const c=GRID.get(gx+','+gy);if(c&&c.a)for(const i of c.a)out.add(i)}return out}
  for(let gx=Math.floor(x0/CELLC);gx<=Math.floor(x1/CELLC);gx++)for(let gy=Math.floor(y0/CELLC);gy<=Math.floor(y1/CELLC);gy++){const c=GRIDC.get(gx+','+gy);if(c)for(const i of c[kind])out.add(i)}
  if(V.s>.012)for(let gx=Math.floor(x0/CELL);gx<=Math.floor(x1/CELL);gx++)for(let gy=Math.floor(y0/CELL);gy<=Math.floor(y1/CELL);gy++){const c=GRID.get(gx+','+gy);if(c)for(const i of c[kind])out.add(i)}return out}
 const SX=x=>(x-V.cx)*V.s+CW/2,SY=y=>(y-V.cy)*V.s+CH/2;
@@ -27,6 +35,7 @@ function drawBase(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle=C.land;ctx.f
  for(const i of visible('w')){const w=MD.water[i];if(w[0]==='area'){ctx.fillStyle=C.water;poly(w,2,true);ctx.fill()}else{ctx.strokeStyle=C.water;ctx.lineWidth=Math.max(2,(/канал/i.test(w[1])?10:16)*s);ctx.lineCap='round';ctx.lineJoin='round';poly(w,2,false);ctx.stroke()}}
  if(s>.16&&BLD){const B=visible('b'),sh=Math.min(6,s*3);for(const i of B){const b=BLD[i];if(s>.5){ctx.fillStyle=C.bside;ctx.save();ctx.translate(sh*.6*b[0]/4,sh*b[0]/4);poly(b,1,true);ctx.fill();ctx.restore()}
    ctx.fillStyle=C.broof;poly(b,1,true);ctx.fill();if(s>.6){ctx.strokeStyle=C.bedge;ctx.lineWidth=1;ctx.stroke()}}}
+ if(s>.7&&ADR){const A=ADR.a;ctx.font=(s>1.4?'600 11px':'600 10px')+' Onest, system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=C.lbl;for(const i of visible('a')){const x=SX(A[4*i]),y=SY(A[4*i+1]);if(x<-10||y<-10||x>CW+10||y>CH+10)continue;ctx.fillText(A[4*i+3],x,y)}}
  ctx.setLineDash([6,4]);ctx.strokeStyle='#9b7fb0';ctx.lineWidth=s<.02?1.6:2.2;MD.obl.forEach(o=>{poly(o,1,true);ctx.stroke()});ctx.setLineDash([]);
  const R=[...visible('r')].map(i=>MD.roads[i]).filter(r=>(s>.09||r[0]<=3)&&(s>.004||r[0]<=2)).sort((a,b)=>b[0]-a[0]);ctx.lineCap='round';ctx.lineJoin='round';
  const thin=s<.006;if(!thin)for(const r of R){const w=Math.max(MINW[r[0]],RW[r[0]]*s);ctx.strokeStyle=r[0]<=2?C.case2:C.case;ctx.lineWidth=w+(r[0]<=2?3:2);poly(r,2,false);ctx.stroke()}
@@ -94,7 +103,9 @@ const endP=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(tap&&!tap.m
 cvs.addEventListener('pointerup',endP);cvs.addEventListener('pointercancel',endP);
 cvs.addEventListener('wheel',e=>{e.preventDefault();const p=toWorld(e.clientX,e.clientY),f=Math.exp(-e.deltaY*.0015);V.s*=f;V.cx=p.x-(p.x-V.cx)/f;V.cy=p.y-(p.y-V.cy)/f;clampV()},{passive:false});
 addEventListener('resize',resize);matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',readColors);
-function setDest(p){if(S.phase!=='form'||S.tab!=='order'||!MD)return;S.dest={x:p.x,y:p.y};const st=streetAt(p.x,p.y);S.addr=(st||'Точка на карте')+(st?' · точка на карте':'');ROUTE=null;render()}
+function setDest(p,label){if(S.phase!=='form'||S.tab!=='order'||!MD)return;const ai=label?null:addrAt(p.x,p.y);if(ai!==null)p={x:ADR.a[4*ai],y:ADR.a[4*ai+1]};S.dest={x:p.x,y:p.y};
+ const st=label||(ai!==null?addrName(ai):streetAt(p.x,p.y));S.addr=st?(ai!==null||label?st:st+' · точка на карте'):'Точка на карте';ROUTE=null;render()}
+function pickAddr(i){setDest({x:ADR.a[4*i],y:ADR.a[4*i+1]},addrName(i));V.s=1.1;V.cx=S.dest.x;const r=cvs.getBoundingClientRect(),st=$('#sheet').getBoundingClientRect().top-r.top;V.cy=S.dest.y+(CH/2-Math.max(60,st/2))/V.s;clampV()}
 function zoom(f){const r=cvs.getBoundingClientRect(),st=$('#sheet').getBoundingClientRect().top-r.top,ay=Math.max(60,Math.min(CH,st)/2),ax=CW/2;const wx=(ax-CW/2)/V.s+V.cx,wy=(ay-CH/2)/V.s+V.cy;V.s/=f;V.cx=wx-(ax-CW/2)/V.s;V.cy=wy-(ay-CH/2)/V.s;clampV()}
 function locate(){const fb=()=>{toast('Геолокация в прототипе недоступна — коснитесь карты, чтобы указать адрес');V.cx=S.dest.x;V.cy=S.dest.y;V.s=.5;clampV()};
  if(!navigator.geolocation)return fb();let done=false;const to=setTimeout(()=>{if(!done){done=true;fb()}},3500);
@@ -103,6 +114,7 @@ function locate(){const fb=()=>{toast('Геолокация в прототип�
   ()=>{if(!done){done=true;clearTimeout(to);fb()}},{timeout:3000})}catch(e){if(!done){done=true;clearTimeout(to);fb()}}}
 function drawMap(){readColors();resize();fetch('kg.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{MD=d;index();initFleet();
  fetch('kg_bld.json').then(r=>r.ok?r.json():null).then(b=>{if(b){BLD=b;indexBld()}}).catch(()=>{});
+ fetch('kg_addr.json').then(r=>r.ok?r.json():null).then(a=>{if(a){ADR=a;indexAddr()}}).catch(()=>{});
  const ah=MD.roads.find(r=>/Ахунбаева/.test(r[1])&&r.length>12)||MD.roads[0];const k=2+2*Math.floor((ah.length-2)/4);S.dest={x:ah[k],y:ah[k+1]};S.addr='улица Ахунбаева · точка на карте';
  V.s=Math.max(.2,CW/1700);V.cx=S.dest.x+CW*.15/V.s;V.cy=S.dest.y+(CH/2-Math.min(170,CH*.2))/V.s;ROUTE=null;clampV();render()}).catch(()=>toast('Не удалось загрузить карту'))}
 function goCity(n){if(n==='kg'){const top=Math.max(160,CH*.33);V.s=Math.min(CW/MD.size[0],(top-50)/MD.size[1])*.98;V.cx=MD.size[0]/2;V.cy=MD.size[1]/2+(CH/2-(50+top)/2)/V.s;clampV();return}

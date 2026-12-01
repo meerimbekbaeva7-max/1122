@@ -49,7 +49,7 @@ REL = Rel(); REL.apply_file(sys.argv[1]); MEMBER = {w: k for k, ws in REL.m.item
 GEOM = {}
 class H(osmium.SimpleHandler):
     def __init__(s):
-        super().__init__(); s.roads = []; s.bld = []; s.water = []; s.green = []; s.obl = []; s.places = []
+        super().__init__(); s.roads = []; s.bld = []; s.water = []; s.green = []; s.obl = []; s.places = []; s.addr = []
     def node(s, n):
         p = n.tags.get('place')
         if p in ('city', 'town', 'village') and n.tags.get('name'):
@@ -73,7 +73,11 @@ class H(osmium.SimpleHandler):
         if 'building' in t:
             if not inbox(BCORE, *ll[len(ll) // 2]): return
             lv = t.get('building:levels', ''); h = int(float(lv)) if lv.replace('.', '', 1).isdigit() else (2 if t.get('building') in ('house', 'detached', 'garage', 'shed') else 4)
-            s.bld.append((min(h, 30), simplify([proj(*p) for p in ll], 1.0))); return
+            pts = simplify([proj(*p) for p in ll], 1.0); s.bld.append((min(h, 30), pts))
+            hn, st = t.get('addr:housenumber'), t.get('addr:street')
+            if hn and st:
+                cx = sum(p[0] for p in pts[:-1]) / max(1, len(pts) - 1); cy = sum(p[1] for p in pts[:-1]) / max(1, len(pts) - 1); s.addr.append((round(cx), round(cy), st, hn))
+            return
         if ww in ('river', 'canal'):
             if ww == 'canal' and not c: return
             
@@ -133,4 +137,7 @@ out = {'bbox': [S, W, N, E], 'lat0': LAT0, 'size': list(proj(E, S)), 'cities': c
        'graph': {'n': NX, 'e': EG}}
 json.dump(out, open(sys.argv[2], 'w'), separators=(',', ':'), ensure_ascii=False)
 json.dump([[hh] + flat(pts) for hh, pts in h.bld if len(pts) >= 3], open(sys.argv[2].replace('.json', '_bld.json'), 'w'), separators=(',', ':'))
+streets = sorted({a[2] for a in h.addr}); si = {n: i for i, n in enumerate(streets)}
+json.dump({'s': streets, 'a': [v for x, y, st, hn in h.addr for v in (x, y, si[st], hn)]}, open(sys.argv[2].replace('.json', '_addr.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+print('addresses', len(h.addr), 'streets', len(streets))
 print({k: len(v) for k, v in out.items() if isinstance(v, list)}, 'graph nodes', len(NX) // 2, 'edges', len(EG) // 4, 'obl names', sorted(set(o[0] for o in out['obl'])))
