@@ -1,0 +1,37 @@
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+/usr/local/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/SG161222/Realistic_Vision_V5.1_noVAE: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'SG161222/Realistic_Vision_V5.1_noVAE'.
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/SG161222/Realistic_Vision_V5.1_noVAE/revision/main: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]Loading pipeline components...:  60%|██████    | 3/5 [00:00<00:00, 11.13it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][A
+Loading weights:  63%|██████▎   | 123/196 [00:00<00:00, 1228.37it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 1582.50it/s]
+Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00,  6.82it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00,  7.32it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/stabilityai/sd-vae-ft-mse: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'stabilityai/sd-vae-ft-mse'.
+/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:05<00:29,  5.84s/it] 33%|███▎      | 2/6 [00:12<00:25,  6.32s/it] 50%|█████     | 3/6 [00:20<00:20,  6.88s/it] 67%|██████▋   | 4/6 [00:25<00:12,  6.48s/it] 83%|████████▎ | 5/6 [00:34<00:07,  7.11s/it]100%|██████████| 6/6 [00:40<00:00,  6.78s/it]100%|██████████| 6/6 [00:40<00:00,  6.71s/it]
+saved t_sheb 52.4
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:06<00:33,  6.64s/it] 33%|███▎      | 2/6 [00:13<00:27,  6.76s/it] 50%|█████     | 3/6 [00:20<00:20,  6.77s/it] 67%|██████▋   | 4/6 [00:26<00:13,  6.74s/it] 83%|████████▎ | 5/6 [00:33<00:06,  6.54s/it]100%|██████████| 6/6 [00:40<00:00,  6.77s/it]100%|██████████| 6/6 [00:40<00:00,  6.73s/it]
+saved t_pesok 51.4
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:06<00:34,  6.99s/it] 33%|███▎      | 2/6 [00:13<00:26,  6.61s/it] 50%|█████     | 3/6 [00:19<00:19,  6.34s/it] 67%|██████▋   | 4/6 [00:25<00:12,  6.23s/it] 83%|████████▎ | 5/6 [00:31<00:06,  6.22s/it]100%|██████████| 6/6 [00:37<00:00,  6.07s/it]100%|██████████| 6/6 [00:37<00:00,  6.23s/it]
+saved t_otsev 47.8
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:05<00:28,  5.74s/it] 33%|███▎      | 2/6 [00:10<00:21,  5.43s/it] 50%|█████     | 3/6 [00:16<00:16,  5.56s/it] 67%|██████▋   | 4/6 [00:22<00:10,  5.50s/it] 83%|████████▎ | 5/6 [00:27<00:05,  5.45s/it]100%|██████████| 6/6 [00:32<00:00,  5.42s/it]100%|██████████| 6/6 [00:32<00:00,  5.47s/it]
+saved t_pgs 41.5
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:05<00:28,  5.69s/it] 33%|███▎      | 2/6 [00:11<00:23,  5.97s/it] 50%|█████     | 3/6 [00:17<00:18,  6.01s/it] 67%|██████▋   | 4/6 [00:24<00:12,  6.05s/it] 83%|████████▎ | 5/6 [00:29<00:05,  5.91s/it]100%|██████████| 6/6 [00:35<00:00,  5.73s/it]100%|██████████| 6/6 [00:35<00:00,  5.84s/it]
+saved t_grunt 44.8
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:05<00:28,  5.74s/it] 33%|███▎      | 2/6 [00:12<00:25,  6.40s/it] 50%|█████     | 3/6 [00:18<00:18,  6.17s/it] 67%|██████▋   | 4/6 [00:24<00:12,  6.10s/it] 83%|████████▎ | 5/6 [00:30<00:06,  6.09s/it]100%|██████████| 6/6 [00:36<00:00,  5.99s/it]100%|██████████| 6/6 [00:36<00:00,  6.06s/it]
+saved t_glina 46.0
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:05<00:28,  5.69s/it] 33%|███▎      | 2/6 [00:11<00:22,  5.71s/it] 50%|█████     | 3/6 [00:16<00:16,  5.50s/it] 67%|██████▋   | 4/6 [00:21<00:10,  5.40s/it] 83%|████████▎ | 5/6 [00:28<00:05,  5.66s/it]100%|██████████| 6/6 [00:34<00:00,  5.89s/it]100%|██████████| 6/6 [00:34<00:00,  5.73s/it]
+saved t_vyvoz 44.2
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:06<00:31,  6.26s/it] 33%|███▎      | 2/6 [00:12<00:24,  6.15s/it] 50%|█████     | 3/6 [00:19<00:19,  6.46s/it] 67%|██████▋   | 4/6 [00:25<00:13,  6.50s/it] 83%|████████▎ | 5/6 [00:32<00:06,  6.54s/it]100%|██████████| 6/6 [00:39<00:00,  6.66s/it]100%|██████████| 6/6 [00:39<00:00,  6.54s/it]
+saved k_mini 49.2
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:06<00:32,  6.54s/it] 33%|███▎      | 2/6 [00:12<00:25,  6.34s/it] 50%|█████     | 3/6 [00:18<00:18,  6.20s/it] 67%|██████▋   | 4/6 [00:24<00:12,  6.18s/it] 83%|████████▎ | 5/6 [00:30<00:06,  6.08s/it]100%|██████████| 6/6 [00:36<00:00,  6.07s/it]100%|██████████| 6/6 [00:36<00:00,  6.15s/it]
+saved k_t10 46.9
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:06<00:33,  6.62s/it] 33%|███▎      | 2/6 [00:12<00:25,  6.33s/it] 50%|█████     | 3/6 [00:19<00:19,  6.33s/it] 67%|██████▋   | 4/6 [00:25<00:12,  6.25s/it] 83%|████████▎ | 5/6 [00:31<00:06,  6.31s/it]100%|██████████| 6/6 [00:38<00:00,  6.44s/it]100%|██████████| 6/6 [00:38<00:00,  6.39s/it]
+saved k_t15 48.9
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:06<00:31,  6.21s/it] 33%|███▎      | 2/6 [00:12<00:23,  6.00s/it] 50%|█████     | 3/6 [00:18<00:18,  6.25s/it] 67%|██████▋   | 4/6 [00:25<00:12,  6.39s/it] 83%|████████▎ | 5/6 [00:31<00:06,  6.24s/it]100%|██████████| 6/6 [00:37<00:00,  6.32s/it]100%|██████████| 6/6 [00:37<00:00,  6.28s/it]
+saved k_t25 47.6

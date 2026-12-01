@@ -1,0 +1,20 @@
+{
+  "name": "gruz24",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ГРУЗ24 — заказ щебня, песка и грунта с доставкой самосвалом",
+  "scripts": {
+    "sync": "node build-www.js && npx cap sync",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/geolocation": "^6.1.1",
+    "@capacitor/ios": "^6.2.4",
+    "@capacitor/splash-screen": "^6.0.4",
+    "@capacitor/status-bar": "^6.0.3"
+  }
+}

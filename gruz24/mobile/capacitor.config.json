@@ -1,0 +1,8 @@
+{
+  "appId": "kg.gruz24.app",
+  "appName": "ГРУЗ24",
+  "webDir": "www",
+  "backgroundColor": "#d71920",
+  "android": { "allowMixedContent": false },
+  "plugins": { "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#d71920", "showSpinner": false } }
+}
