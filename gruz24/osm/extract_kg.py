@@ -14,7 +14,7 @@ CITIES = {'Бишкек': (42.80, 74.45, 42.96, 74.75), 'Ош': (40.48, 72.74, 4
           'Баткен': (40.04, 70.78, 40.08, 70.87), 'Токмок': (42.81, 75.26, 42.87, 75.33), 'Балыкчы': (42.44, 76.13, 42.48, 76.23),
           'Кара-Балта': (42.79, 73.82, 42.84, 73.88), 'Чолпон-Ата': (42.63, 77.05, 42.67, 77.12), 'Узген': (40.75, 73.28, 40.79, 73.33), 'Кызыл-Кия': (40.24, 72.08, 40.28, 72.15)}
 BISH = CITIES['Бишкек']
-BCORE = (42.835, 74.53, 42.905, 74.665)
+BCORE = (42.80, 74.45, 42.96, 74.75)   # whole Bishkek: buildings + addresses
 KG_OBL = {'Баткенская область','Ошская область','Таласская область','Джалал-Абадская область','Иссык-Кульская область','Чуйская область','Нарынская область','город Бишкек','Ош'}
 inbox = lambda b, lon, lat: b[0] < lat < b[2] and b[1] < lon < b[3]
 city_of = lambda lon, lat: next((k for k, b in CITIES.items() if inbox(b, lon, lat)), None)
@@ -49,8 +49,10 @@ REL = Rel(); REL.apply_file(sys.argv[1]); MEMBER = {w: k for k, ws in REL.m.item
 GEOM = {}
 class H(osmium.SimpleHandler):
     def __init__(s):
-        super().__init__(); s.roads = []; s.bld = []; s.water = []; s.green = []; s.obl = []; s.places = []; s.addr = []
+        super().__init__(); s.roads = []; s.bld = []; s.water = []; s.green = []; s.obl = []; s.places = []; s.addr = []; s.bc = []
     def node(s, n):
+        if 'addr:housenumber' in n.tags and inbox(BCORE, n.location.lon, n.location.lat):
+            s.bc.append((*proj(n.location.lon, n.location.lat), n.tags.get('addr:street') or '', n.tags.get('addr:housenumber'), -1, 0))
         p = n.tags.get('place')
         if p in ('city', 'town', 'village') and n.tags.get('name'):
             pop = n.tags.get('population', '0').replace(' ', ''); s.places.append(({'city': 1, 'town': 2, 'village': 3}[p], name(n.tags), *proj(n.location.lon, n.location.lat), int(pop) if pop.isdigit() else 0))
@@ -74,9 +76,10 @@ class H(osmium.SimpleHandler):
             if not inbox(BCORE, *ll[len(ll) // 2]): return
             lv = t.get('building:levels', ''); h = int(float(lv)) if lv.replace('.', '', 1).isdigit() else (2 if t.get('building') in ('house', 'detached', 'garage', 'shed') else 4)
             pts = simplify([proj(*p) for p in ll], 1.0); s.bld.append((min(h, 30), pts))
-            hn, st = t.get('addr:housenumber'), t.get('addr:street')
-            if hn and st:
-                cx = sum(p[0] for p in pts[:-1]) / max(1, len(pts) - 1); cy = sum(p[1] for p in pts[:-1]) / max(1, len(pts) - 1); s.addr.append((round(cx), round(cy), st, hn))
+            hn, st = t.get('addr:housenumber'), t.get('addr:street') or t.get('addr:place')
+            cx = sum(p[0] for p in pts[:-1]) / max(1, len(pts) - 1); cy = sum(p[1] for p in pts[:-1]) / max(1, len(pts) - 1)
+            ar = abs(sum(pts[i][0] * pts[i + 1][1] - pts[i + 1][0] * pts[i][1] for i in range(len(pts) - 1))) / 2
+            s.bc.append((round(cx), round(cy), st or '', hn or '', len(s.bld) - 1, ar))
             return
         if ww in ('river', 'canal'):
             if ww == 'canal' and not c: return
@@ -136,8 +139,12 @@ out = {'bbox': [S, W, N, E], 'lat0': LAT0, 'size': list(proj(E, S)), 'cities': c
        'places': [list(p) for p in h.places],
        'graph': {'n': NX, 'e': EG}}
 json.dump(out, open(sys.argv[2], 'w'), separators=(',', ':'), ensure_ascii=False)
-json.dump([[hh] + flat(pts) for hh, pts in h.bld if len(pts) >= 3], open(sys.argv[2].replace('.json', '_bld.json'), 'w'), separators=(',', ':'))
-streets = sorted({a[2] for a in h.addr}); si = {n: i for i, n in enumerate(streets)}
-json.dump({'s': streets, 'a': [v for x, y, st, hn in h.addr for v in (x, y, si[st], hn)]}, open(sys.argv[2].replace('.json', '_addr.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
-print('addresses', len(h.addr), 'streets', len(streets))
+def delta(pts):
+    out = [pts[0][0], pts[0][1]]
+    for i in range(1, len(pts)): out += [pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]]
+    return out
+json.dump([[hh] + delta(pts) for hh, pts in h.bld if len(pts) >= 3], open(sys.argv[2].replace('.json', '_bld.json'), 'w'), separators=(',', ':'))
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import addr_fill
+AD = addr_fill.build(h.bc, h.roads, BCORE, proj)
+json.dump(AD, open(sys.argv[2].replace('.json', '_addr.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print({k: len(v) for k, v in out.items() if isinstance(v, list)}, 'graph nodes', len(NX) // 2, 'edges', len(EG) // 4, 'obl names', sorted(set(o[0] for o in out['obl'])))
