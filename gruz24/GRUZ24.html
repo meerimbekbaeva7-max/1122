@@ -9,7 +9,7 @@
    COLOUR graphite ground, hard-hat orange #f2a20c accent, dark sheet, asphalt greys, quarry sand
    TYPE Onest 800 for figures and titles + Onest text
    LAYOUT laptop: pitch column left, phone frame right; phone: the app fills the screen */
-:root{color-scheme:dark;--bg:light-dark(#eef0f2,#0e1013);--sheet:light-dark(#ffffff,#17191d);--ink:light-dark(#111214,#f1f2f4);--mut:light-dark(#6b7077,#9aa0a8);--line:light-dark(#e6e8eb,#2a2d33);--chip:light-dark(#f1f2f4,#22252b);--red:#f2a20c;--red2:#d98a00;--bg:#0b0c0e;--sheet:#131417;--chip:#1d1f23;--land:light-dark(#f5f2ec,#181b1f);--park:light-dark(#cfe8bd,#1d2b20);--road:light-dark(#ffffff,#30343b);--road2:light-dark(#ffd76a,#6b5a2c);--water:light-dark(#a8d4f2,#1b3a52);--sand:#e2b86b;--blk:light-dark(#ece8df,#1f2226);--broof:light-dark(#e2dccf,#2b2f35);--bside:light-dark(#cfc7b8,#141619);--bedge:light-dark(#d2cabb,#363a41);--case:light-dark(#d8d3c8,#3a3e45);--case2:light-dark(#e8b94e,#6a5426);--tree:light-dark(#b9dc9f,#25402a);--lbl:light-dark(#5b5f66,#a7adb6);--wlbl:light-dark(#3c78a8,#7fb2d9)}
+:root{color-scheme:dark;--bg:light-dark(#eef0f2,#0e1013);--sheet:light-dark(#ffffff,#17191d);--ink:light-dark(#111214,#f1f2f4);--mut:light-dark(#6b7077,#9aa0a8);--line:light-dark(#e6e8eb,#2a2d33);--chip:light-dark(#f1f2f4,#22252b);--red:#f2a20c;--red2:#d98a00;--bg:light-dark(#eef0f2,#0b0c0e);--sheet:light-dark(#ffffff,#131417);--chip:light-dark(#f1f2f4,#1d1f23);--land:light-dark(#f5f2ec,#181b1f);--park:light-dark(#cfe8bd,#1d2b20);--road:light-dark(#ffffff,#30343b);--road2:light-dark(#ffd76a,#6b5a2c);--water:light-dark(#a8d4f2,#1b3a52);--sand:#e2b86b;--blk:light-dark(#ece8df,#1f2226);--broof:light-dark(#e2dccf,#2b2f35);--bside:light-dark(#cfc7b8,#141619);--bedge:light-dark(#d2cabb,#363a41);--case:light-dark(#d8d3c8,#3a3e45);--case2:light-dark(#e8b94e,#6a5426);--tree:light-dark(#b9dc9f,#25402a);--lbl:light-dark(#5b5f66,#a7adb6);--wlbl:light-dark(#3c78a8,#7fb2d9)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
 .row::-webkit-scrollbar{display:none}
 .mat{flex:none;width:84px;border-radius:18px;background:var(--sheet);box-shadow:0 4px 12px rgba(0,0,0,.10);margin:2px 0 6px;padding:8px 6px 6px;text-align:center;font-weight:600;font-size:13px;border:2px solid transparent}
 .mat img{width:68px;height:54px}
-.mat[aria-pressed=true]{border-color:var(--red);background:#2a1f0c}
+.mat[aria-pressed=true]{border-color:var(--red);background:light-dark(#fff3d6,#2a1f0c)}
 .chip{flex:none;border-radius:20px;background:var(--chip);padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
 .qty{display:flex;align-items:center;justify-content:space-between;background:var(--chip);border-radius:16px;padding:8px 10px;margin-bottom:10px}
@@ -118,7 +118,8 @@ h3{margin:2px 0 8px;font-size:20px;font-weight:800;letter-spacing:-.01em}
       <button class="round" id="me" aria-label="Профиль">А</button>
     </div>
     <div class="citylist" id="citylist" hidden><button data-city="kg">Весь Кыргызстан</button><button data-city="Бишкек">Бишкек</button><button data-city="Ош">Ош</button><button data-city="Джалал-Абад">Джалал-Абад</button><button data-city="Каракол">Каракол · Иссык-Кульская</button><button data-city="Нарын">Нарын</button><button data-city="Талас">Талас</button><button data-city="Баткен">Баткен</button><button data-city="Токмок">Токмок · Чуйская</button><button data-city="Балыкчы">Балыкчы</button><button data-city="Чолпон-Ата">Чолпон-Ата</button><button data-city="Кара-Балта">Кара-Балта</button><button data-city="Узген">Узген</button></div>
-    <div class="mapctl"><button class="mc" data-z="0.7" aria-label="Приблизить">+</button><button class="mc" data-z="1.4" aria-label="Отдалить">−</button><button class="mc" id="loc" aria-label="Где я"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f7de0" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#2f7de0"/></svg></button></div>
+    <div class="mapctl"><button class="mc" data-z="0.7" aria-label="Приблизить">+</button><button class="mc" data-z="1.4" aria-label="Отдалить">−</button><button class="mc" id="theme" aria-label="Светлая тема" title="Светлая / тёмная тема"></button>
+<button class="mc" id="loc" aria-label="Где я"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f7de0" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#2f7de0"/></svg></button></div>
     <div class="sheet" id="sheet"></div>
     <nav class="nav" id="nav"></nav>
   </div></div>
@@ -328,6 +329,7 @@ $('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(d.act==='cancel'||d.act==='new'){S.phase='form';S.step=0}else if(d.act==='call'){const n=$('#callnote');if(n)n.hidden=false;return}
  else if(d.act==='chat'){toast('Водитель: «Выезжаю на карьер, буду через 15 минут»');return}else if(d.job!==undefined){toast('Заявка принята · маршрут построен');JOBS.splice(+d.job,1)}
  else if(d.sg!==undefined){const o=SUG[+d.sg];if(o){if(o.i!==undefined)pickAddr(o.i);else pickPoint(o.x,o.y,o.label+' (примерно)')}return}
+ else if(b.id==='theme'){setTheme(THEME==='dark'?'light':'dark');return}
  else if(b.id==='citybtn'){const L=$('#citylist');L.hidden=!L.hidden;b.setAttribute('aria-expanded',!L.hidden);return}
  else if(d.city){goCity(d.city);$('#citylist').hidden=true;$('#citybtn').textContent=(d.city==='kg'?'Кыргызстан':d.city)+' ▾';return}
  else if(b.id==='me'){S.tab='prof'}else if(d.z){zoom(+d.z);return}else if(b.id==='loc'){locate();return}else return;render()});
@@ -344,6 +346,9 @@ function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   MYPOS=pos;
   if(S.prog>=1){S.step++;S.prog=0;if(S.tab==='order')render()}else if(S.tab==='order'&&Math.random()<.05){const h=$('#sheet h3');if(h&&S.step!==1&&S.step<4)h.textContent='Приедет через '+Math.max(1,Math.round(TRUCKS[S.truck].eta*(1-S.prog)*(S.step===0?1:.6)))+' мин'}}
  if(dirty){drawBase();dirty=false}drawOverlay();requestAnimationFrame(tick)}
+const SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+let THEME='dark';function setTheme(t){THEME=t;document.documentElement.style.colorScheme=t;const b=$('#theme');if(b){b.innerHTML=t==='dark'?SUN:MOON;b.setAttribute('aria-label',t==='dark'?'Светлая тема':'Тёмная тема')}try{localStorage.setItem('gruz24-theme',t)}catch(e){}readColors()}
+try{const v=localStorage.getItem('gruz24-theme');if(v==='light'||v==='dark')THEME=v}catch(e){}setTheme(THEME);
 drawMap();render();requestAnimationFrame(tick);
 }
 </script>
