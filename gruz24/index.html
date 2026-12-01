@@ -1,0 +1,223 @@
+<title>ГРУЗ24</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* VOICE everyday product: a ride-hailing app, but for dump trucks
+   IDEA Yandex Go for bulk cargo: map on top, order sheet below, live truck on the route
+   PICTURE the city map with quarries, trucks moving and the chosen route
+   COLOUR brand red #d71920, ink black, white sheet, asphalt greys, quarry sand
+   TYPE Onest 800 for figures and titles + Onest text
+   LAYOUT laptop: pitch column left, phone frame right; phone: the app fills the screen */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#0e1013);--sheet:light-dark(#ffffff,#17191d);--ink:light-dark(#111214,#f1f2f4);--mut:light-dark(#6b7077,#9aa0a8);--line:light-dark(#e6e8eb,#2a2d33);--chip:light-dark(#f1f2f4,#22252b);--red:#d71920;--red2:#b5121a;--land:light-dark(#f2efe6,#1b1e22);--park:light-dark(#d9ecc9,#1e2a1f);--road:light-dark(#ffffff,#2c3037);--road2:light-dark(#ffd98a,#5a4a26);--water:light-dark(#bcdcf2,#1b3446);--sand:#e2b86b;--bld:light-dark(#e6e1d4,#24272c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Onest,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center;max-width:1240px;margin:0 auto;padding-block:24px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.pitch h1{font-size:46px;line-height:1.05;letter-spacing:-.02em;margin:18px 0 12px;font-weight:800}
+.pitch p{color:var(--mut);max-width:34em;margin:0 0 18px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
+.feat div{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.feat b{display:block;font-size:15px}.feat span{color:var(--mut);font-size:13px}
+.phone{width:400px;height:min(860px,calc(100svh - 48px));border-radius:46px;background:#000;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.app{position:relative;height:100%;border-radius:37px;overflow:hidden;background:var(--land)}
+.status{position:absolute;top:0;left:0;right:0;height:40px;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:600;font-size:14px;pointer-events:none}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.topbar{position:absolute;top:44px;left:14px;right:14px;z-index:4;display:flex;gap:8px;align-items:center}
+.logo{background:var(--sheet);border-radius:14px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:flex;align-items:center}
+.round{width:42px;height:42px;border-radius:50%;background:var(--sheet);box-shadow:0 4px 14px rgba(0,0,0,.12);display:grid;place-items:center;margin-left:auto;font-weight:800}
+.sheet{position:absolute;left:0;right:0;bottom:62px;z-index:4;background:var(--sheet);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.14);padding:8px 16px 12px;max-height:60%;overflow-y:auto;scrollbar-width:none;padding-bottom:0}
+.sheet::-webkit-scrollbar{display:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.addr{display:flex;gap:10px;align-items:center;background:var(--chip);border-radius:14px;padding:8px 12px;margin-bottom:6px}
+.addr i{width:10px;height:10px;border-radius:50%;flex:none}
+.addr input{border:0;background:none;font:inherit;font-size:16px;color:var(--ink);width:100%;outline:none}
+.addr small{display:block;color:var(--mut);font-size:12px}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:10px}
+.row::-webkit-scrollbar{display:none}
+.mat{flex:none;width:78px;border-radius:16px;background:var(--chip);padding:8px 6px 6px;text-align:center;font-weight:600;font-size:13px;border:2px solid transparent}
+.mat svg{display:block;margin:0 auto 6px}
+.mat[aria-pressed=true]{border-color:var(--red);background:light-dark(#fff1f1,#2a1416)}
+.chip{flex:none;border-radius:20px;background:var(--chip);padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.qty{display:flex;align-items:center;justify-content:space-between;background:var(--chip);border-radius:16px;padding:8px 10px;margin-bottom:10px}
+.qty b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.qty button{width:40px;height:40px;border-radius:12px;background:var(--sheet);font-size:22px;font-weight:700}
+.trucks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.truck{border-radius:16px;background:var(--chip);padding:8px 6px;text-align:left;border:2px solid transparent;font-size:12px;line-height:1.25}
+.truck svg{display:block;margin-bottom:4px}
+.truck b{display:block;font-size:13px}.truck .p{font-weight:800;font-size:14px;white-space:nowrap}.truck .e{color:var(--mut)}
+.truck[aria-pressed=true]{border-color:var(--red);background:light-dark(#fff,#1f2126);box-shadow:0 6px 14px -6px rgba(215,25,32,.45)}
+.sum{font-size:13px;color:var(--mut);display:grid;gap:2px;margin-bottom:10px}
+.sum div{display:flex;justify-content:space-between}.sum span:last-child{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gobar{position:sticky;bottom:0;background:var(--sheet);padding:8px 0 10px;margin-top:4px;box-shadow:0 -10px 14px -8px var(--sheet)}
+.go{width:100%;border-radius:16px;background:var(--red);color:#fff;font-weight:800;font-size:17px;padding:15px 12px;display:flex;justify-content:space-between;align-items:center}
+.go:active{background:var(--red2)}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
+.nav{position:absolute;left:0;right:0;bottom:0;height:62px;z-index:5;background:var(--sheet);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{font-size:11px;font-weight:600;color:var(--mut);display:grid;place-items:center;gap:2px;padding-top:6px}
+.nav button[aria-current=page]{color:var(--red)}
+.nav svg{width:22px;height:22px}
+.drv{display:flex;gap:12px;align-items:center;background:var(--chip);border-radius:16px;padding:10px 12px;margin:8px 0}
+.ava{width:46px;height:46px;border-radius:50%;background:#2b2f36;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.plate{display:inline-block;border:1.5px solid var(--ink);border-radius:5px;padding:0 5px;font-weight:700;font-size:12px;letter-spacing:.04em}
+.steps{display:grid;gap:0;margin:8px 0 10px}
+.st{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:5px 0;color:var(--mut);font-size:14px}
+.st i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);margin-top:3px;justify-self:center}
+.st.done{color:var(--ink)}.st.done i{background:var(--red);border-color:var(--red)}
+.st.now{color:var(--ink);font-weight:700}.st.now i{border-color:var(--red);box-shadow:0 0 0 4px rgba(215,25,32,.18)}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btns button{background:var(--chip);border-radius:14px;padding:11px 6px;font-weight:600;font-size:14px}
+.card{background:var(--chip);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.card .t{display:flex;justify-content:space-between;font-weight:700}.card .s{color:var(--mut);font-size:13px}
+.ok{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:light-dark(#e6f6ea,#1c3323);color:light-dark(#127a32,#7fd59a)}
+.radar{width:120px;height:120px;margin:12px auto;border-radius:50%;position:relative;display:grid;place-items:center}
+.radar::before,.radar::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--red);animation:ping 1.6s infinite}
+.radar::after{animation-delay:.8s}
+@keyframes ping{0%{transform:scale(.3);opacity:1}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.radar::before,.radar::after{animation:none;opacity:.4}}
+h3{margin:2px 0 8px;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.toast{position:absolute;left:16px;right:16px;top:100px;z-index:6;background:var(--ink);color:var(--sheet);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14px}
+@media (max-width:860px){.wrap{display:block;padding:0}.pitch{display:none}.phone{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}.app{border-radius:0}.status{display:none}.topbar{top:calc(env(safe-area-inset-top,0px) + 10px)}}
+</style>
+
+<div class="wrap">
+  <section class="pitch">
+    <svg width="230" height="52" viewBox="0 0 230 52" aria-label="ГРУЗ24"><text x="0" y="44" font-family="Onest, Arial, sans-serif" font-weight="900" font-size="50" fill="#d71920" letter-spacing="-1">ГРУЗ 24</text><path d="M150 30h62" stroke="#111" stroke-width="4"/><path d="M212 22l16 8-16 8z" fill="#111"/></svg>
+    <h1>Щебень, песок и грунт с доставкой за пару кликов</h1>
+    <p>Клиент выбирает материал и объём, видит цену и самосвал на карте, как в такси. Водитель получает заказ в приложении, карьер — заявку на погрузку.</p>
+    <div class="feat">
+      <div><b>Цена сразу</b><span>материал + подача + км по тарифу машины</span></div>
+      <div><b>Самосвал на карте</b><span>статусы: карьер, погрузка, в пути, выгрузка</span></div>
+      <div><b>Подбор машины</b><span>от ГАЗа на 5 т до тонара 25 т, рейсы считаются сами</span></div>
+      <div><b>Режим водителя</b><span>заявки рядом, заработок за день, принять в один тап</span></div>
+    </div>
+    <p style="margin-top:16px;font-size:13px">Кликабельный прототип. Цены, водители и карьеры — примеры.</p>
+  </section>
+
+  <div class="phone"><div class="app" id="app">
+    <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+    <svg id="map" aria-label="Карта: нажмите, чтобы выбрать адрес доставки"></svg>
+    <div class="topbar">
+      <div class="logo"><svg width="104" height="24" viewBox="0 0 230 52" aria-hidden="true"><text x="0" y="44" font-family="Onest, Arial, sans-serif" font-weight="900" font-size="50" fill="#d71920" letter-spacing="-1">ГРУЗ 24</text><path d="M150 30h62" stroke="currentColor" stroke-width="5"/><path d="M212 22l16 8-16 8z" fill="currentColor"/></svg></div>
+      <button class="round" id="me" aria-label="Профиль">А</button>
+    </div>
+    <div class="sheet" id="sheet"></div>
+    <nav class="nav" id="nav"></nav>
+  </div></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const MATS=[
+ {id:'sheb',n:'Щебень',c:'#8d939b',fr:[['5–10',800],['5–20',750],['20–40',700],['40–70',650]]},
+ {id:'pesok',n:'Песок',c:'#e2b86b',fr:[['Мытый',600],['Речной',450],['Карьерный',380]]},
+ {id:'otsev',n:'Отсев',c:'#b8b1a3',fr:[['0–5',500]]},
+ {id:'pgs',n:'ПГС',c:'#a8957a',fr:[['Природная',420],['Обогащённая',520]]},
+ {id:'grunt',n:'Грунт',c:'#6b4a2f',fr:[['Плодородный',380],['Для засыпки',250]]},
+ {id:'glina',n:'Глина',c:'#b5653a',fr:[['Обычная',300]]},
+ {id:'vyvoz',n:'Вывоз мусора',c:'#4a4f57',fr:[['Строймусор',0]]}];
+const TRUCKS=[{id:'mini',n:'Мини',cap:5,base:1500,km:60,eta:12,m:'ГАЗ'},{id:'t10',n:'10 т',cap:10,base:2200,km:80,eta:9,m:'ЗИЛ'},{id:'t15',n:'15 т',cap:15,base:2800,km:95,eta:15,m:'КамАЗ'},{id:'t25',n:'25 т',cap:25,base:3800,km:120,eta:22,m:'Howo'}];
+const QUARRY=[{n:'Карьер «Сокулук»',x:110,y:1180},{n:'Карьер «Кант»',x:900,y:300},{n:'Склад «Аламедин»',x:820,y:1340}];
+const HIST=[{d:'28 нояб',m:'Щебень 5–20, 20 т',p:'17 900',a:'ул. Токтоналиева, 4'},{d:'21 нояб',m:'Песок мытый, 10 т',p:'8 640',a:'мкр Джал, 23'},{d:'14 нояб',m:'Вывоз мусора, 1 рейс',p:'3 900',a:'ул. Ахунбаева, 120'}];
+const JOBS=[{m:'Щебень 20–40, 15 т',r:'Сокулук → ул. Жибек Жолу, 12',km:14,p:'4 130'},{m:'Грунт плодородный, 10 т',r:'Кант → с. Кок-Жар',km:9,p:'2 920'},{m:'ПГС, 25 т',r:'Аламедин → Восток-5',km:6,p:'4 520'}];
+const S={tab:'order',mat:0,fr:1,t:20,truck:2,pay:0,dest:{x:520,y:760},addr:'ул. Ахунбаева, 120',phase:'form',step:0,prog:0};
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nearest=()=>QUARRY.reduce((a,q)=>Math.hypot(q.x-S.dest.x,q.y-S.dest.y)<Math.hypot(a.x-S.dest.x,a.y-S.dest.y)?q:a);
+const km=()=>{const q=nearest();return Math.max(2,(Math.abs(q.x-S.dest.x)+Math.abs(q.y-S.dest.y))*.02*1.15)};
+function price(ti){const m=MATS[S.mat],t=TRUCKS[ti],fr=m.fr[Math.min(S.fr,m.fr.length-1)];const trips=Math.ceil(S.t/t.cap);
+ const mat=m.id==='vyvoz'?0:S.t*fr[1];const del=trips*(t.base+km()*t.km);return{mat,del,trips,total:mat+del,fr:fr[0]}}
+// ---------- map ----------
+const NS='http://www.w3.org/2000/svg',map=$('#map');let VB={w:1000,h:1600};
+function el(t,a,p=map){const e=document.createElementNS(NS,t);for(const k in a){const v=String(a[k]);if(/var\(|light-dark\(/.test(v))e.style.setProperty(k,v);else e.setAttribute(k,v)}p.appendChild(e);return e}
+const ROADX=[60,230,400,520,660,820,960],ROADY=[120,300,470,620,760,900,1060,1200,1340,1480],MAJX=[400,820],MAJY=[470,900,1200];
+const NAMES={400:'пр. Манаса',820:'ул. Тыныстанова',470:'пр. Чуй',900:'ул. Ахунбаева',1200:'ул. Токтоналиева'};
+function drawMap(){map.innerHTML='';map.setAttribute('viewBox','0 0 1000 1600');map.setAttribute('preserveAspectRatio','xMidYMid slice');
+ el('rect',{x:0,y:0,width:1000,height:1600,fill:'var(--land)'});
+ el('path',{d:'M-20 560 C200 520 300 640 520 600 S860 520 1020 580 L1020 610 C860 560 700 650 520 632 S200 560 -20 592Z',fill:'var(--water)'});
+ [[440,640,180,110],[90,330,120,120],[660,1080,140,100],[240,1360,160,90]].forEach(([x,y,w,h])=>el('rect',{x,y,width:w,height:h,rx:22,fill:'var(--park)'}));
+ let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<ROADX.length-1;i++)for(let j=0;j<ROADY.length-1;j++){const x0=ROADX[i]+18,x1=ROADX[i+1]-18,y0=ROADY[j]+18,y1=ROADY[j+1]-18;if(r()<.35)continue;
+  el('rect',{x:x0+r()*20,y:y0+r()*20,width:(x1-x0)*(.4+r()*.5),height:(y1-y0)*(.4+r()*.5),rx:6,fill:'var(--bld)'})}
+ ROADX.forEach(x=>el('line',{x1:x,y1:0,x2:x,y2:1600,stroke:MAJX.includes(x)?'var(--road2)':'var(--road)','stroke-width':MAJX.includes(x)?22:14,'stroke-linecap':'round'}));
+ ROADY.forEach(y=>el('line',{x1:0,y1:y,x2:1000,y2:y,stroke:MAJY.includes(y)?'var(--road2)':'var(--road)','stroke-width':MAJY.includes(y)?22:14}));
+ Object.entries(NAMES).forEach(([k,v])=>{k=+k;const t=MAJX.includes(k)?el('text',{x:k+16,y:k===400?380:1010,fill:'var(--mut)','font-size':20,'font-weight':600,transform:`rotate(90 ${k+16} ${k===400?380:1010})`}):el('text',{x:k===470?40:600,y:k-16,fill:'var(--mut)','font-size':20,'font-weight':600});t.textContent=v});
+ QUARRY.forEach(q=>{const g=el('g',{transform:`translate(${q.x} ${q.y})`});el('path',{d:'M-46 18 L-26 -20 L-6 4 L14 -26 L46 18Z',fill:'var(--sand)',stroke:'#a07a3a','stroke-width':3},g);
+  const t=el('text',{x:0,y:48,'text-anchor':'middle','font-size':21,'font-weight':700,fill:'var(--ink)','paint-order':'stroke',stroke:'var(--land)','stroke-width':6},g);t.textContent=q.n});
+ window.routeEl=el('path',{d:'',fill:'none',stroke:'var(--red)','stroke-width':10,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0});
+ window.fleet=[0,1,2,3,4,5].map(i=>({g:truckIcon(i==2?'#d71920':'#2b2f36'),p:[ROADX[i+1]||400,ROADY[(i*2+1)%ROADY.length]],v:i%2?[1,0]:[0,1],sp:1.2+i*.2}));
+ window.myTruck=truckIcon('#d71920');myTruck.style.display='none';
+ window.pin=el('g',{});el('ellipse',{cx:0,cy:4,rx:12,ry:5,fill:'rgba(0,0,0,.25)'},pin);el('path',{d:'M0 0 C-22 -30 -22 -60 0 -62 C22 -60 22 -30 0 0Z',fill:'#111'},pin);el('circle',{cx:0,cy:-40,r:9,fill:'#fff'},pin);
+ placePin();}
+function truckIcon(col){const g=el('g',{});el('rect',{x:-26,y:-12,width:34,height:24,rx:4,fill:col},g);el('rect',{x:10,y:-11,width:16,height:22,rx:4,fill:'#111'},g);el('rect',{x:14,y:-8,width:8,height:8,rx:2,fill:'#9fd3ff'},g);return g}
+function placePin(){pin.setAttribute('transform',`translate(${S.dest.x} ${S.dest.y})`)}
+const snap=(v,arr)=>arr.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
+function routePts(){const q=nearest(),qx=snap(q.x,ROADX),qy=snap(q.y,ROADY),dx=snap(S.dest.x,ROADX),dy=snap(S.dest.y,ROADY);return[[q.x,q.y],[qx,q.y],[qx,dy],[S.dest.x,dy],[S.dest.x,S.dest.y]].map(([x,y])=>[x,y])}
+function along(pts,f){const L=[];let T=0;for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(l);T+=l}let d=f*T;for(let i=0;i<L.length;i++){if(d<=L[i]){const k=L[i]?d/L[i]:0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*k,pts[i][1]+(pts[i+1][1]-pts[i][1])*k,Math.atan2(pts[i+1][1]-pts[i][1],pts[i+1][0]-pts[i][0])]}d-=L[i]}return[...pts.at(-1),0]}
+map.addEventListener('click',e=>{if(S.phase!=='form'||S.tab!=='order')return;const pt=map.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(map.getScreenCTM().inverse());
+ S.dest={x:Math.max(40,Math.min(960,p.x)),y:Math.max(80,Math.min(1540,p.y))};const sx=snap(S.dest.x,ROADX),sy=snap(S.dest.y,ROADY);
+ const st=Math.abs(sx-S.dest.x)<Math.abs(sy-S.dest.y)?(NAMES[sx]||'ул. Садовая'):(NAMES[sy]||'ул. Садовая');S.addr=st+', '+(10+Math.round(p.x/10+p.y/30)%180);placePin();render()});
+// ---------- sheet ----------
+const matIcon=m=>`<svg width="34" height="26" viewBox="0 0 34 26">${m.id==='vyvoz'?'<rect x="5" y="7" width="24" height="17" rx="3" fill="'+m.c+'"/><rect x="3" y="4" width="28" height="4" rx="2" fill="'+m.c+'"/>':'<path d="M2 24 Q17 -2 32 24Z" fill="'+m.c+'"/>'+(m.id==='sheb'?'<circle cx="13" cy="18" r="2.2" fill="#5d636b"/><circle cx="20" cy="15" r="2.6" fill="#6f757d"/>':'')}</svg>`;
+const truckSvg=(i,on)=>`<svg width="44" height="22" viewBox="0 0 44 22"><path d="M2 4h${18+i*4}l2 10H2z" fill="${on?'#d71920':'#8d939b'}"/><rect x="${24+i*4}" y="5" width="12" height="10" rx="2" fill="#2b2f36"/><circle cx="9" cy="17" r="3.4" fill="#2b2f36"/><circle cx="${30+i*3}" cy="17" r="3.4" fill="#2b2f36"/></svg>`;
+function form(){const m=MATS[S.mat],P=price(S.truck);const pays=['Наличные','Карта','Элсом','MBank'];
+ return `<div class="grab"></div>
+ <div class="addr"><i style="background:#a07a3a"></i><div style="flex:1"><small>Откуда</small><b>${esc(nearest().n)}</b></div><small>${km().toFixed(1).replace('.',',')} км</small></div>
+ <label class="addr" for="addr"><i style="background:#111"></i><div style="flex:1"><small>Куда · можно ткнуть на карте</small><input id="addr" value="${esc(S.addr)}" autocomplete="street-address"></div></label>
+ <div class="row" role="group" aria-label="Материал">${MATS.map((x,i)=>`<button class="mat" data-mat="${i}" aria-pressed="${i===S.mat}">${matIcon(x)}${x.n}</button>`).join('')}</div>
+ <div class="row" role="group" aria-label="Вид">${m.fr.map((f,i)=>`<button class="chip" data-fr="${i}" aria-pressed="${i===Math.min(S.fr,m.fr.length-1)}">${f[0]}${f[1]?` · ${f[1]} с/т`:''}</button>`).join('')}</div>
+ <div class="qty"><button data-q="-1" aria-label="Меньше">−</button><div style="text-align:center"><b>${S.t} т</b><div style="font-size:12px;color:var(--mut)">≈ ${(S.t/1.5).toFixed(1).replace('.',',')} м³ · ${P.trips} ${P.trips===1?'рейс':P.trips<5?'рейса':'рейсов'}</div></div><button data-q="1" aria-label="Больше">+</button></div>
+ <div class="trucks" role="group" aria-label="Машина">${TRUCKS.map((t,i)=>{const p=price(i);return `<button class="truck" data-tr="${i}" aria-pressed="${i===S.truck}">${truckSvg(i,i===S.truck)}<b>${t.n} · ${t.m}</b><span class="p">${fmt(p.total)} с</span><br><span class="e">≈ ${t.eta} мин</span></button>`}).join('')}</div>
+ <div class="sum"><div><span>${m.n} ${P.fr}, ${S.t} т</span><span>${fmt(P.mat)} с</span></div><div><span>Доставка ${P.trips}×${TRUCKS[S.truck].n}, ${km().toFixed(1).replace('.',',')} км</span><span>${fmt(P.del)} с</span></div></div>
+ <div class="row" role="group" aria-label="Оплата">${pays.map((p,i)=>`<button class="chip" data-pay="${i}" aria-pressed="${i===S.pay}">${p}</button>`).join('')}</div>
+ <div class="gobar"><button class="go" id="go"><span>Заказать · ${TRUCKS[S.truck].n}</span><span>${fmt(P.total)} сом</span></button>
+ <div class="note">Цены примерные · оплата после выгрузки</div></div>`}
+const STEPS=['Самосвал назначен','Погрузка на карьере','В пути к вам','Выгрузка','Выполнено'];
+function track(){const P=price(S.truck),t=TRUCKS[S.truck];
+ if(S.phase==='search')return `<div class="grab"></div><h3>Ищем ${t.n === 'Мини'?'машину':'самосвал '+t.n}…</h3><div class="radar">${truckSvg(S.truck,true)}</div><p class="note">Рядом 6 машин · обычно 30–60 секунд</p><div class="btns" style="grid-template-columns:1fr"><button data-act="cancel">Отменить</button></div>`;
+ const eta=Math.max(1,Math.round(t.eta*(1-S.prog)));
+ return `<div class="grab"></div><h3>${S.step>=4?'Доставлено':S.step===1?'Грузят '+MATS[S.mat].n.toLowerCase():'Приедет через '+eta+' мин'}</h3>
+ <div class="drv"><div class="ava">АК</div><div style="flex:1"><b>Азамат К. · ★ 4,9</b><div style="font-size:13px;color:var(--mut)">${t.m} · самосвал ${t.n} · <span class="plate">01 KG 245 AKB</span></div></div></div>
+ <div class="steps">${STEPS.map((s,i)=>`<div class="st ${i<S.step?'done':i===S.step?'now':''}"><i></i><span>${s}</span><span style="font-size:12px">${i===0?'':i===1?nearest().n.replace(/Карьер |Склад /,''):''}</span></div>`).join('')}</div>
+ <div class="sum"><div><span>${MATS[S.mat].n} ${P.fr}, ${S.t} т · ${['Наличные','Карта','Элсом','MBank'][S.pay]}</span><span>${fmt(P.total)} с</span></div></div>
+ ${S.step>=4?`<button class="go" data-act="new"><span>Оценить и заказать ещё</span><span>★★★★★</span></button>`:`<div class="btns"><button data-act="call">Позвонить</button><button data-act="chat">Чат</button><button data-act="cancel">Отменить</button></div>`}
+ <div class="note" id="callnote" hidden>Номер водителя: +996 555 245 245</div>`}
+function hist(){return `<div class="grab"></div><h3>Мои заказы</h3>${HIST.map(h=>`<div class="card"><div class="t"><span>${h.m}</span><span>${h.p} с</span></div><div class="s">${h.d} · ${h.a}</div><span class="ok">Выполнен</span></div>`).join('')}<div class="note">Повторите любой заказ в один тап</div>`}
+function driver(){return `<div class="grab"></div><h3>Заявки рядом</h3><div class="card" style="display:flex;justify-content:space-between"><span>Сегодня заработано</span><b>11 570 с · 3 рейса</b></div>
+ ${JOBS.map((j,i)=>`<div class="card"><div class="t"><span>${j.m}</span><span>${j.p} с</span></div><div class="s">${j.r} · ${j.km} км</div><div class="btns" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-job="${i}" style="background:var(--red);color:#fff">Принять</button><button>Пропустить</button></div></div>`).join('')}`}
+function prof(){return `<div class="grab"></div><h3>Айбек Т.</h3><div class="card"><div class="t"><span>Мои адреса</span></div><div class="s">Дом · ул. Ахунбаева, 120<br>Стройка · мкр Джал, 23</div></div><div class="card"><div class="t"><span>Для компаний</span></div><div class="s">Договор, безнал, акты и счета-фактуры, отчёт по рейсам</div></div><div class="card"><div class="t"><span>Стать водителем</span></div><div class="s">Самосвал от 5 т · заявки рядом с вами</div></div>`}
+const NAV=[['order','Заказ','M3 11l9-7 9 7v9H3z'],['hist','История','M12 7v5l3 3M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'],['drv','Водителям','M3 14h12l2-6h3l1 6v3H3zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],['prof','Профиль','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9c0-4 4-6 8-6s8 2 8 6']];
+function render(){const sh=$('#sheet');sh.innerHTML=S.tab==='order'?(S.phase==='form'?form():track()):S.tab==='hist'?hist():S.tab==='drv'?driver():prof();
+ $('#nav').innerHTML=NAV.map(([k,n,d])=>`<button data-tab="${k}" ${S.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${n}</button>`).join('');
+ const showRoute=S.tab==='order';routeEl.setAttribute('d','M'+routePts().map(p=>p.join(' ')).join(' L'));routeEl.setAttribute('opacity',showRoute?(S.phase==='form'?.45:.9):0);
+ pin.style.display=S.tab==='order'?'':'none';myTruck.style.display=S.tab==='order'&&S.phase==='ride'?'':'none'}
+$('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){S.tab=d.tab}else if(d.mat!==undefined){S.mat=+d.mat;S.fr=Math.min(1,MATS[S.mat].fr.length-1)}else if(d.fr!==undefined)S.fr=+d.fr;
+ else if(d.q){S.t=Math.max(1,Math.min(100,S.t+ (+d.q)*(S.t>=10?5:1)))}else if(d.tr!==undefined)S.truck=+d.tr;else if(d.pay!==undefined)S.pay=+d.pay;
+ else if(b.id==='go'){S.phase='search';S.step=0;S.prog=0;setTimeout(()=>{if(S.phase==='search'){S.phase='ride';render()}},2200)}
+ else if(d.act==='cancel'||d.act==='new'){S.phase='form';S.step=0}else if(d.act==='call'){const n=$('#callnote');if(n)n.hidden=false;return}
+ else if(d.act==='chat'){toast('Водитель: «Выезжаю на карьер, буду через 15 минут»');return}else if(d.job!==undefined){toast('Заявка принята · маршрут построен');JOBS.splice(+d.job,1)}
+ else if(b.id==='me'){S.tab='prof'}else return;render()});
+document.addEventListener('input',e=>{if(e.target.id==='addr')S.addr=e.target.value});
+function toast(t){const x=document.createElement('div');x.className='toast';x.textContent=t;$('#app').appendChild(x);setTimeout(()=>x.remove(),2400)}
+// ---------- motion: idle fleet + my truck on the route ----------
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!RM)fleet.forEach(f=>{f.p[0]+=f.v[0]*f.sp*60*dt;f.p[1]+=f.v[1]*f.sp*60*dt;
+  if(f.p[0]<30||f.p[0]>970)f.v[0]*=-1;if(f.p[1]<30||f.p[1]>1570)f.v[1]*=-1;
+  const onX=ROADX.find(x=>Math.abs(x-f.p[0])<2),onY=ROADY.find(y=>Math.abs(y-f.p[1])<2);
+  if(onX!==undefined&&onY!==undefined&&Math.random()<.02){f.v=f.v[0]?[0,Math.random()<.5?1:-1]:[Math.random()<.5?1:-1,0];f.p=[onX,onY]}
+  f.g.setAttribute('transform',`translate(${f.p[0]} ${f.p[1]}) rotate(${f.v[0]?(f.v[0]>0?0:180):(f.v[1]>0?90:-90)})`)});
+ if(S.phase==='ride'&&S.step<4){S.prog=Math.min(1,S.prog+dt/(S.step===1?3:9));const pts=routePts(),q=nearest();
+  let pos;if(S.step===0)pos=[q.x+(1-S.prog)*120,q.y-(1-S.prog)*60,0];else if(S.step===1)pos=[q.x,q.y,0];else if(S.step===2)pos=along(pts,S.prog);else pos=[S.dest.x,S.dest.y,0];
+  myTruck.setAttribute('transform',`translate(${pos[0]} ${pos[1]}) rotate(${pos[2]*180/Math.PI})`);
+  if(S.prog>=1){S.step++;S.prog=0;if(S.tab==='order')render()}else if(S.tab==='order'&&Math.random()<.05){const h=$('#sheet h3');if(h&&S.step!==1&&S.step<4)h.textContent='Приедет через '+Math.max(1,Math.round(TRUCKS[S.truck].eta*(1-S.prog)*(S.step===0?1:.6)))+' мин'}}
+ requestAnimationFrame(tick)}
+drawMap();render();requestAnimationFrame(tick);
+}
+</script>
