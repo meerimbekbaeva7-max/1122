@@ -30,9 +30,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
 .topbar{position:absolute;top:44px;left:14px;right:14px;z-index:4;display:flex;gap:8px;align-items:center}
 .logo{background:#131417;color:#fff;border-radius:14px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:flex;align-items:center}
 .round{width:42px;height:42px;border-radius:50%;background:var(--sheet);box-shadow:0 4px 14px rgba(0,0,0,.12);display:grid;place-items:center;font-weight:800}
-.sheet{position:absolute;left:0;right:0;bottom:62px;z-index:4;background:var(--sheet);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.14);padding:8px 16px 12px;max-height:60%;overflow-y:auto;scrollbar-width:none;padding-bottom:0}
+.sheet{position:absolute;left:0;right:0;bottom:62px;z-index:4;background:var(--sheet);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.14);padding:0 16px;height:60%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;transition:height .32s cubic-bezier(.2,.9,.25,1)}
+.sheet.drag{transition:none}
+.sheet.min{overflow:hidden}
+.sheet.min>*:not(.grab):not(.gobar):not(.peek):not(h3):not(.drv){display:none!important}
+.peek{display:none;width:100%;align-items:center;gap:10px;background:var(--chip);border-radius:14px;padding:8px 12px;margin-bottom:4px;text-align:left}
+.sheet.min .peek{display:flex}.peek b{display:block;font-size:15px}.peek small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.peek .up{margin-left:auto;font-size:18px;color:var(--mut)}
 .sheet::-webkit-scrollbar{display:none}
-.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.grab{position:sticky;top:0;z-index:3;height:24px;margin:0 -16px 2px;background:var(--sheet);touch-action:none;cursor:grab}
+.grab::after{content:'';position:absolute;left:50%;top:9px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--line)}
 .addr{display:flex;gap:10px;align-items:center;background:var(--chip);border-radius:14px;padding:8px 12px;margin-bottom:6px}
 .addr i{width:10px;height:10px;border-radius:50%;flex:none}
 .addr input{border:0;background:none;font:inherit;font-size:16px;color:var(--ink);width:100%;outline:none}
@@ -292,7 +298,8 @@ const KIMG={"mini": "data:image/webp;base64,UklGRjoTAABXRUJQVlA4WAoAAAAQAAAAmwAA
 const matIcon=m=>`<img src="${MIMG[m.id]}" alt="" width="68" height="54" style="display:block;margin:0 auto 4px;object-fit:contain">`;
 const truckSvg=(i,on)=>`<img src="${KIMG[TRUCKS[i].id]}" alt="" width="64" height="36" style="display:block;margin-bottom:4px;object-fit:contain">`;
 function form(){const m=MATS[S.mat],P=price(S.truck);const pays=['Наличные','Карта','Элсом','MBank'];
- return `<div class="grab"></div>
+ return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div>
+ <button class="peek" data-act="expand"><img src="${MIMG[m.id]}" alt="" width="44" height="34" style="object-fit:contain"><div style="min-width:0"><b>${m.n} ${P.fr} · ${S.t} т</b><small>→ ${esc(S.addr)}</small></div><span class="up" aria-hidden="true">⌃</span></button>
  <div class="addr"><i style="background:#a07a3a"></i><div style="flex:1"><small>Откуда</small><b>${esc(nearest().n)}</b></div><small>${km().toFixed(1).replace('.',',')} км</small></div>
  <label class="addr" for="addr"><i style="background:#111"></i><div style="flex:1"><small>Куда · можно ткнуть на карте</small><input id="addr" value="${esc(S.addr)}" autocomplete="off" placeholder="Например: Ахунбаева 120" enterkeyhint="search"></div></label>
  <div class="sugg" id="sugg" hidden></div>
@@ -306,26 +313,27 @@ function form(){const m=MATS[S.mat],P=price(S.truck);const pays=['Наличны
  <div class="note">Цены примерные · оплата после выгрузки</div></div>`}
 const STEPS=['Самосвал назначен','Погрузка на карьере','В пути к вам','Выгрузка','Выполнено'];
 function track(){const P=price(S.truck),t=TRUCKS[S.truck];
- if(S.phase==='search')return `<div class="grab"></div><h3>Ищем ${t.n === 'Мини'?'машину':'самосвал '+t.n}…</h3><div class="radar">${truckSvg(S.truck,true)}</div><p class="note">Рядом 6 машин · обычно 30–60 секунд</p><div class="btns" style="grid-template-columns:1fr"><button data-act="cancel">Отменить</button></div>`;
+ if(S.phase==='search')return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>Ищем ${t.n === 'Мини'?'машину':'самосвал '+t.n}…</h3><div class="radar">${truckSvg(S.truck,true)}</div><p class="note">Рядом 6 машин · обычно 30–60 секунд</p><div class="btns" style="grid-template-columns:1fr"><button data-act="cancel">Отменить</button></div>`;
  const eta=Math.max(1,Math.round(t.eta*(1-S.prog)));
- return `<div class="grab"></div><h3>${S.step>=4?'Доставлено':S.step===1?'Грузят '+MATS[S.mat].n.toLowerCase():'Приедет через '+eta+' мин'}</h3>
+ return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>${S.step>=4?'Доставлено':S.step===1?'Грузят '+MATS[S.mat].n.toLowerCase():'Приедет через '+eta+' мин'}</h3>
  <div class="drv"><div class="ava">АК</div><div style="flex:1"><b>Азамат К. · ★ 4,9</b><div style="font-size:13px;color:var(--mut)">${t.m} · самосвал ${t.n} · <span class="plate">01 KG 245 AKB</span></div></div></div>
  <div class="steps">${STEPS.map((s,i)=>`<div class="st ${i<S.step?'done':i===S.step?'now':''}"><i></i><span>${s}</span><span style="font-size:12px">${i===0?'':i===1?nearest().n.replace(/Карьер |Склад /,''):''}</span></div>`).join('')}</div>
  <div class="sum"><div><span>${MATS[S.mat].n} ${P.fr}, ${S.t} т · ${['Наличные','Карта','Элсом','MBank'][S.pay]}</span><span>${fmt(P.total)} с</span></div></div>
  ${S.step>=4?`<button class="go" data-act="new"><span>Оценить и заказать ещё</span><span>★★★★★</span></button>`:`<div class="btns"><button data-act="call">Позвонить</button><button data-act="chat">Чат</button><button data-act="cancel">Отменить</button></div>`}
  <div class="note" id="callnote" hidden>Номер водителя: +996 555 245 245</div>`}
-function hist(){return `<div class="grab"></div><h3>Мои заказы</h3>${HIST.map(h=>`<div class="card"><div class="t"><span>${h.m}</span><span>${h.p} с</span></div><div class="s">${h.d} · ${h.a}</div><span class="ok">Выполнен</span></div>`).join('')}<div class="note">Повторите любой заказ в один тап</div>`}
-function driver(){return `<div class="grab"></div><h3>Заявки рядом</h3><div class="card" style="display:flex;justify-content:space-between"><span>Сегодня заработано</span><b>11 570 с · 3 рейса</b></div>
+function hist(){return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>Мои заказы</h3>${HIST.map(h=>`<div class="card"><div class="t"><span>${h.m}</span><span>${h.p} с</span></div><div class="s">${h.d} · ${h.a}</div><span class="ok">Выполнен</span></div>`).join('')}<div class="note">Повторите любой заказ в один тап</div>`}
+function driver(){return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>Заявки рядом</h3><div class="card" style="display:flex;justify-content:space-between"><span>Сегодня заработано</span><b>11 570 с · 3 рейса</b></div>
  ${JOBS.map((j,i)=>`<div class="card"><div class="t"><span>${j.m}</span><span>${j.p} с</span></div><div class="s">${j.r} · ${j.km} км</div><div class="btns" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-job="${i}" style="background:var(--red);color:#111">Принять</button><button>Пропустить</button></div></div>`).join('')}`}
-function prof(){return `<div class="grab"></div><h3>Айбек Т.</h3><div class="card"><div class="t"><span>Мои адреса</span></div><div class="s">Дом · ул. Ахунбаева, 120<br>Стройка · мкр Джал, 23</div></div><div class="card"><div class="t"><span>Для компаний</span></div><div class="s">Договор, безнал, акты и счета-фактуры, отчёт по рейсам</div></div><div class="card"><div class="t"><span>Стать водителем</span></div><div class="s">Самосвал от 5 т · заявки рядом с вами</div></div>`}
+function prof(){return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>Айбек Т.</h3><div class="card"><div class="t"><span>Мои адреса</span></div><div class="s">Дом · ул. Ахунбаева, 120<br>Стройка · мкр Джал, 23</div></div><div class="card"><div class="t"><span>Для компаний</span></div><div class="s">Договор, безнал, акты и счета-фактуры, отчёт по рейсам</div></div><div class="card"><div class="t"><span>Стать водителем</span></div><div class="s">Самосвал от 5 т · заявки рядом с вами</div></div>`}
 const NAV=[['order','Заказ','M3 11l9-7 9 7v9H3z'],['hist','История','M12 7v5l3 3M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'],['drv','Водителям','M3 14h12l2-6h3l1 6v3H3zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],['prof','Профиль','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9c0-4 4-6 8-6s8 2 8 6']];
 function render(){const sh=$('#sheet');sh.innerHTML=S.tab==='order'?(S.phase==='form'?form():track()):S.tab==='hist'?hist():S.tab==='drv'?driver():prof();
  $('#nav').innerHTML=NAV.map(([k,n,d])=>`<button data-tab="${k}" ${S.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${n}</button>`).join('');
- SHOW.route=S.tab==='order'?(S.phase==='form'?.55:.95):0;SHOW.pin=S.tab==='order';SHOW.my=S.tab==='order'&&S.phase==='ride'}
+ fitSheet();SHOW.route=S.tab==='order'?(S.phase==='form'?.55:.95):0;SHOW.pin=S.tab==='order';SHOW.my=S.tab==='order'&&S.phase==='ride'}
 $('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab){S.tab=d.tab}else if(d.mat!==undefined){S.mat=+d.mat;S.fr=Math.min(1,MATS[S.mat].fr.length-1)}else if(d.fr!==undefined)S.fr=+d.fr;
  else if(d.q){S.t=Math.max(1,Math.min(100,S.t+ (+d.q)*(S.t>=10?5:1)))}else if(d.tr!==undefined)S.truck=+d.tr;else if(d.pay!==undefined)S.pay=+d.pay;
  else if(b.id==='go'){S.phase='search';S.step=0;S.prog=0;setTimeout(()=>{if(S.phase==='search'){S.phase='ride';render()}},2200)}
+ else if(d.act==='expand'){snap('mid');return}
  else if(d.act==='cancel'||d.act==='new'){S.phase='form';S.step=0}else if(d.act==='call'){const n=$('#callnote');if(n)n.hidden=false;return}
  else if(d.act==='chat'){toast('Водитель: «Выезжаю на карьер, буду через 15 минут»');return}else if(d.job!==undefined){toast('Заявка принята · маршрут построен');JOBS.splice(+d.job,1)}
  else if(d.sg!==undefined){const o=SUG[+d.sg];if(o){if(o.i!==undefined)pickAddr(o.i);else pickPoint(o.x,o.y,o.label+' (примерно)')}return}
@@ -336,6 +344,41 @@ $('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 document.addEventListener('input',e=>{if(e.target.id!=='addr')return;S.addr=e.target.value;const L=$('#sugg');const r=searchAddr(e.target.value);SUG=r;L.innerHTML=r.length?r.map((o,k)=>`<button data-sg="${k}">${esc(o.label)}${o.approx||o.hint?`<small style="display:block;font-weight:500;color:var(--mut);font-size:12px">${[o.hint,o.approx?'дома нет в базе карты · покажем примерное место':''].filter(Boolean).join(' · ')}</small>`:''}</button>`).join(''):'';L.hidden=!r.length;if(!r.length&&e.target.value.trim().length>3){L.hidden=false;L.innerHTML='<div style="padding:10px 12px;color:var(--mut);font-size:13px">Адрес не найден. Проверьте название улицы или укажите место касанием на карте.</div>'}});
 let SUG=[];
 document.addEventListener('focusin',e=>{if(e.target.id==='addr')e.target.select()});
+// ---------- bottom sheet: drag between collapsed / half / full, like Yandex Go ----------
+let SH='mid';const SHEET=$('#sheet');
+function sheetH(st){const H=$('#app').clientHeight,full=H-62-96;
+ if(st==='full')return full;
+ const prev=SHEET.style.height,tr=SHEET.style.transition;SHEET.style.transition='none';SHEET.classList.toggle('min',st==='min');SHEET.style.height='auto';
+ const nat=SHEET.scrollHeight;SHEET.style.height=prev;void SHEET.offsetHeight;SHEET.style.transition=tr;
+ return st==='min'?Math.min(nat,240):Math.min(Math.round(H*.6),nat,full)}
+function snap(st){SH=st;const h=sheetH(st);SHEET.classList.toggle('min',st==='min');SHEET.style.height=h+'px';if(st!=='full'&&st!=='mid')SHEET.scrollTop=0;
+ const g=SHEET.querySelector('.grab');if(g)g.setAttribute('aria-expanded',st!=='min')}
+function fitSheet(){snap(SH)}
+addEventListener('resize',fitSheet);
+{let drag=null;
+ const begin=(y)=>{drag={y0:y,h0:SHEET.getBoundingClientRect().height,h:0,t0:performance.now(),moved:false};SHEET.classList.add('drag');if(SH==='min'){SHEET.classList.remove('min')}};
+ const move=(y)=>{if(!drag)return;const H=$('#app').clientHeight,mn=110,mx=H-62-96;drag.h=Math.max(mn-30,Math.min(mx+20,drag.h0-(y-drag.y0)));if(Math.abs(y-drag.y0)>4)drag.moved=true;SHEET.style.height=drag.h+'px'};
+ const end=(y)=>{if(!drag)return;const d=drag;drag=null;SHEET.classList.remove('drag');
+  if(!d.moved){snap(SH==='min'?'mid':SH==='mid'?'full':'mid');return}
+  const v=(y-d.y0)/Math.max(1,performance.now()-d.t0);   // px per ms, + = down
+  const order=['min','mid','full'],hs=order.map(sheetH);let i;
+  if(Math.abs(v)>.5){const cur=order.indexOf(SH);i=v>0?Math.max(0,hs.findLastIndex(h=>h<d.h-10)):Math.min(2,hs.findIndex(h=>h>d.h+10));if(i<0)i=v>0?0:2;if(Math.abs(i-cur)>1&&Math.abs(v)<1.4)i=cur+(i>cur?1:-1)}
+  else{i=0;hs.forEach((h,k)=>{if(Math.abs(h-d.h)<Math.abs(hs[i]-d.h))i=k})}
+  SHEET.style.height=d.h+'px';void SHEET.offsetHeight;snap(order[i])};
+ // the handle: mouse and touch through pointer events
+ SHEET.addEventListener('pointerdown',e=>{if(!e.target.closest('.grab'))return;e.preventDefault();e.target.setPointerCapture(e.pointerId);begin(e.clientY)});
+ SHEET.addEventListener('pointermove',e=>{if(drag&&drag.ptr!==false)move(e.clientY)});
+ SHEET.addEventListener('pointerup',e=>{if(drag&&drag.ptr!==false)end(e.clientY)});SHEET.addEventListener('pointercancel',e=>{if(drag&&drag.ptr!==false)end(e.clientY)});
+ // the body: pull the sheet when the list is at its top, otherwise let it scroll
+ let tch=null;
+ SHEET.addEventListener('touchstart',e=>{if(e.target.closest('.grab')||e.touches.length>1)return;const t=e.touches[0];tch={x:t.clientX,y:t.clientY,on:null}},{passive:true});
+ SHEET.addEventListener('touchmove',e=>{if(!tch)return;const t=e.touches[0],dx=t.clientX-tch.x,dy=t.clientY-tch.y;
+  if(tch.on===null){if(Math.abs(dy)<8&&Math.abs(dx)<8)return;
+   tch.on=Math.abs(dy)>Math.abs(dx)&&((dy>0&&SHEET.scrollTop<=0&&SH!=='min')||(dy<0&&SH!=='full'));
+   if(tch.on){begin(tch.y);drag.ptr=false}}
+  if(tch.on){e.preventDefault();move(t.clientY)}},{passive:false});
+ SHEET.addEventListener('touchend',e=>{if(tch&&tch.on){const t=e.changedTouches[0];end(t.clientY)}tch=null});
+}
 function toast(t){const x=document.createElement('div');x.className='toast';x.textContent=t;$('#app').appendChild(x);setTimeout(()=>x.remove(),2400)}
 // ---------- motion: idle fleet + my truck on the route ----------
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
