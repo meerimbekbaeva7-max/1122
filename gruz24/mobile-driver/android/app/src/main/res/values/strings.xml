@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ГРУЗ24 Водитель</string>
+    <string name="title_activity_main">ГРУЗ24 Водитель</string>
+    <string name="package_name">kg.gruz24.driver</string>
+    <string name="custom_url_scheme">kg.gruz24.driver</string>
+</resources>

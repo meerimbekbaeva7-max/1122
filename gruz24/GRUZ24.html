@@ -15,6 +15,19 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Onest,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+.rtag{margin-left:8px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:#111;border-radius:6px;padding:3px 6px}
+.tog{width:100%;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;background:var(--chip);border-radius:16px;padding:12px 14px;margin:2px 0 8px}
+.tog .knob{grid-row:1/3;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:background .2s}
+.tog .knob::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.tog.on .knob{background:#2fbf5b}.tog.on .knob::after{transform:translateX(20px)}.tog b{font-size:16px}.tog small{color:var(--mut);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}.kpis div{background:var(--chip);border-radius:14px;padding:10px;display:grid;gap:2px}.kpis b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}.kpis span{font-size:12px;color:var(--mut)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:96px;margin:4px 0 12px}.bars div{display:grid;justify-items:center;gap:4px;align-self:end}.bars i{width:100%;max-width:28px;border-radius:6px 6px 3px 3px;background:var(--red)}.bars span{font-size:11px;color:var(--mut)}
+.link{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--mut);margin:6px 0 10px}.link i{width:8px;height:8px;border-radius:50%;background:#8a8f98}.link i.on{background:#2fbf5b}
+.leg{display:flex;gap:10px;align-items:center;margin-top:8px}.leg i{width:10px;height:10px;border-radius:50%;flex:none}.leg small{display:block;color:var(--mut);font-size:12px}.leg b{font-size:14px}
+.fld{display:grid;gap:4px;font-size:12px;color:var(--mut);margin:6px 0}.fld input{background:var(--chip);border-radius:12px;padding:11px 12px;font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);border:0}
+.cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--red);color:#111;font-size:13px;margin-left:6px;vertical-align:2px}
+.job{cursor:pointer;border:2px solid transparent}.job.sel{border-color:var(--red)}.job .pay{color:var(--red)}.btns .accept{background:var(--red);color:#111;font-weight:800}
 button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .wrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center;max-width:1240px;margin:0 auto;padding-block:24px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .pitch h1{font-size:46px;line-height:1.05;letter-spacing:-.02em;margin:18px 0 12px;font-weight:800}
@@ -33,7 +46,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
 .sheet{position:absolute;left:0;right:0;bottom:62px;z-index:4;background:var(--sheet);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.14);padding:0 16px;height:60%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;transition:height .32s cubic-bezier(.2,.9,.25,1)}
 .sheet.drag{transition:none}
 .sheet.min{overflow:hidden}
-.sheet.min>*:not(.grab):not(.gobar):not(.peek):not(h3):not(.drv){display:none!important}
+.sheet.min>*:not(.grab):not(.gobar):not(.peek):not(h3):not(.drv):not(.tog){display:none!important}
 .peek{display:none;width:100%;align-items:center;gap:10px;background:var(--chip);border-radius:14px;padding:8px 12px;margin-bottom:4px;text-align:left}
 .sheet.min .peek{display:flex}.peek b{display:block;font-size:15px}.peek small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.peek .up{margin-left:auto;font-size:18px;color:var(--mut)}
 .sheet::-webkit-scrollbar{display:none}
@@ -110,7 +123,7 @@ h3{margin:2px 0 8px;font-size:20px;font-weight:800;letter-spacing:-.01em}
       <div><b>Цена сразу</b><span>материал + подача + км по тарифу машины</span></div>
       <div><b>Самосвал на карте</b><span>статусы: карьер, погрузка, в пути, выгрузка</span></div>
       <div><b>Подбор машины</b><span>от ГАЗа на 5 т до тонара 25 т, рейсы считаются сами</span></div>
-      <div><b>Режим водителя</b><span>заявки рядом, заработок за день, принять в один тап</span></div>
+      <div><b>Приложение водителя</b><span>связано с клиентом: заказ приходит водителю, самосвал едет у клиента на карте</span></div>
     </div>
     <p style="margin-top:16px;font-size:13px">Кликабельный прототип. Цены, водители и карьеры — примеры.</p>
   </section>
@@ -119,7 +132,7 @@ h3{margin:2px 0 8px;font-size:20px;font-weight:800;letter-spacing:-.01em}
     <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
     <canvas id="map" aria-label="Карта Бишкека: двигайте, приближайте, коснитесь, чтобы выбрать адрес"></canvas><canvas id="ovl" aria-hidden="true"></canvas>
     <div class="topbar">
-      <div class="logo"><svg width="104" height="24" viewBox="0 0 230 52" aria-hidden="true"><text x="0" y="44" font-family="Onest, Arial, sans-serif" font-weight="900" font-size="50" fill="#f2a20c" letter-spacing="-1">ГРУЗ 24</text><path d="M150 30h62" stroke="currentColor" stroke-width="5"/><path d="M212 22l16 8-16 8z" fill="currentColor"/></svg></div>
+      <div class="logo"><svg width="104" height="24" viewBox="0 0 230 52" aria-hidden="true"><text x="0" y="44" font-family="Onest, Arial, sans-serif" font-weight="900" font-size="50" fill="#f2a20c" letter-spacing="-1">ГРУЗ 24</text><path d="M150 30h62" stroke="currentColor" stroke-width="5"/><path d="M212 22l16 8-16 8z" fill="currentColor"/></svg><b class="rtag" id="rtag" hidden>Водитель</b></div>
       <button class="citybtn" id="citybtn" aria-expanded="false">Бишкек ▾</button>
       <button class="round" id="me" aria-label="Профиль">А</button>
     </div>
@@ -146,7 +159,8 @@ const TRUCKS=[{id:'mini',n:'Мини',cap:5,base:1500,km:60,eta:12,m:'ГАЗ'},{
 
 const HIST=[{d:'28 нояб',m:'Щебень 5–20, 20 т',p:'17 900',a:'ул. Токтоналиева, 4'},{d:'21 нояб',m:'Песок мытый, 10 т',p:'8 640',a:'мкр Джал, 23'},{d:'14 нояб',m:'Вывоз мусора, 1 рейс',p:'3 900',a:'ул. Ахунбаева, 120'}];
 const JOBS=[{m:'Щебень 20–40, 15 т',r:'Сокулук → ул. Жибек Жолу, 12',km:14,p:'4 130'},{m:'Грунт плодородный, 10 т',r:'Кант → с. Кок-Жар',km:9,p:'2 920'},{m:'ПГС, 25 т',r:'Аламедин → Восток-5',km:6,p:'4 520'}];
-const S={tab:'order',mat:0,fr:1,t:20,truck:2,pay:0,dest:{x:1040,y:1400},addr:'ул. Ахунбаева, 120',phase:'form',step:0,prog:0};
+let ROLE=window.GRUZ24_ROLE||(()=>{try{const r=localStorage.getItem('gruz24-role');return r==='driver'?r:null}catch(e){return null}})()||'client';
+const S={order:null,live:false,tab:'order',mat:0,fr:1,t:20,truck:2,pay:0,dest:{x:1040,y:1400},addr:'ул. Ахунбаева, 120',phase:'form',step:0,prog:0};
 const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function price(ti){const m=MATS[S.mat],t=TRUCKS[ti],fr=m.fr[Math.min(S.fr,m.fr.length-1)];const trips=Math.ceil(S.t/t.cap);
@@ -258,6 +272,8 @@ function drawOverlay(){octx.setTransform(DPR,0,0,DPR,0,0);octx.clearRect(0,0,CW,
   octx.font='700 12px Onest, system-ui, sans-serif';octx.textAlign='center';octx.lineWidth=4;octx.strokeStyle=C.land;octx.strokeText(q.n,x,y+22);octx.fillStyle=C.ink;octx.fillText(q.n,x,y+22)}
  if(V.s>.05)for(const f of FLEET){const ax=NODES[2*f.u],ay=NODES[2*f.u+1],bx=NODES[2*f.v],by=NODES[2*f.v+1];const x=ax+(bx-ax)*f.t,y=ay+(by-ay)*f.t;const sx=SX(x),sy=SY(y);if(sx<-20||sy<-20||sx>CW+20||sy>CH+20)continue;truckAt(x,y,Math.atan2(by-ay,bx-ax),f.red?'#f2a20c':'#3b4048')}
  if(SHOW.me){const x=SX(S.dest.x),y=SY(S.dest.y);octx.fillStyle='rgba(47,125,224,.2)';octx.beginPath();octx.arc(x,y,22,0,7);octx.fill();octx.fillStyle='#2f7de0';octx.strokeStyle='#fff';octx.lineWidth=3;octx.beginPath();octx.arc(x,y,8,0,7);octx.fill();octx.stroke()}
+ if(ROLE==='driver'){drawDriverOverlay();return}
+ if(V.s>.05)for(const [k,d] of Object.entries(DRVS)){if(!d.online||Date.now()-(d.seen||0)>300e3||!d.x||(S.live&&ORD[S.order]?.driver?.id===k))continue;truckAt(d.x,d.y,0,'#f2a20c')}
  if(SHOW.my&&MYPOS)truckAt(MYPOS[0],MYPOS[1],MYPOS[2],'#f2a20c');
  if(SHOW.pin){const x=SX(S.dest.x),y=SY(S.dest.y);octx.fillStyle='rgba(0,0,0,.25)';octx.beginPath();octx.ellipse(x,y+2,8,3.5,0,0,7);octx.fill();octx.fillStyle='#f2a20c';octx.beginPath();octx.moveTo(x,y);octx.bezierCurveTo(x-15,y-20,x-15,y-40,x,y-41);octx.bezierCurveTo(x+15,y-40,x+15,y-20,x,y);octx.fill();octx.fillStyle='#111';octx.beginPath();octx.arc(x,y-27,6,0,7);octx.fill()}}
 // ---------- view, pan, pinch, wheel; a short tap picks the address ----------
@@ -270,7 +286,7 @@ cvs.addEventListener('pointerdown',e=>{cvs.setPointerCapture(e.pointerId);ptrs.s
 cvs.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];V.s=pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(20,pinch.d);clampV();return}
  if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>6)tap.moved=true;if(!tap||tap.moved){V.cx-=(e.clientX-prev.x)/V.s;V.cy-=(e.clientY-prev.y)/V.s;clampV()}});
-const endP=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(tap&&!tap.moved&&performance.now()-tap.t<450&&e.type==='pointerup')setDest(toWorld(e.clientX,e.clientY));if(!ptrs.size)tap=null};
+const endP=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(tap&&!tap.moved&&performance.now()-tap.t<450&&e.type==='pointerup'){const w=toWorld(e.clientX,e.clientY);if(ROLE==='driver')drvTap(w);else setDest(w)}if(!ptrs.size)tap=null};
 cvs.addEventListener('pointerup',endP);cvs.addEventListener('pointercancel',endP);
 cvs.addEventListener('wheel',e=>{e.preventDefault();const p=toWorld(e.clientX,e.clientY),f=Math.exp(-e.deltaY*.0015);V.s*=f;V.cx=p.x-(p.x-V.cx)/f;V.cy=p.y-(p.y-V.cy)/f;clampV()},{passive:false});
 addEventListener('resize',resize);matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',readColors);
@@ -313,28 +329,31 @@ function form(){const m=MATS[S.mat],P=price(S.truck);const pays=['Наличны
  <div class="note">Цены примерные · оплата после выгрузки</div></div>`}
 const STEPS=['Самосвал назначен','Погрузка на карьере','В пути к вам','Выгрузка','Выполнено'];
 function track(){const P=price(S.truck),t=TRUCKS[S.truck];
- if(S.phase==='search')return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>Ищем ${t.n === 'Мини'?'машину':'самосвал '+t.n}…</h3><div class="radar">${truckSvg(S.truck,true)}</div><p class="note">Рядом 6 машин · обычно 30–60 секунд</p><div class="btns" style="grid-template-columns:1fr"><button data-act="cancel">Отменить</button></div>`;
- const eta=Math.max(1,Math.round(t.eta*(1-S.prog)));
+ if(S.phase==='search')return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>Ищем ${t.n === 'Мини'?'машину':'самосвал '+t.n}…</h3><div class="radar">${truckSvg(S.truck,true)}</div><p class="note">${onlineDrivers()?'Заказ отправлен водителям на линии: '+onlineDrivers():'Рядом 6 машин'} · обычно 30–60 секунд</p><div class="btns" style="grid-template-columns:1fr"><button data-act="cancel">Отменить</button></div>`;
+ const LO=S.live&&ORD[S.order],dv=LO&&LO.driver,eta=LO?Math.max(1,LO.eta||1):Math.max(1,Math.round(t.eta*(1-S.prog)));
  return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>${S.step>=4?'Доставлено':S.step===1?'Грузят '+MATS[S.mat].n.toLowerCase():'Приедет через '+eta+' мин'}</h3>
- <div class="drv"><div class="ava">АК</div><div style="flex:1"><b>Азамат К. · ★ 4,9</b><div style="font-size:13px;color:var(--mut)">${t.m} · самосвал ${t.n} · <span class="plate">01 KG 245 AKB</span></div></div></div>
+ <div class="drv"><div class="ava">${dv?esc(dv.name.split(' ').map(w=>w[0]||'').join('').slice(0,2)):'АК'}</div><div style="flex:1"><b>${dv?esc(dv.name):'Азамат К.'} · ★ ${dv?esc(dv.rating):'4,9'}</b><div style="font-size:13px;color:var(--mut)">${dv?esc(dv.truck):t.m+' · самосвал '+t.n} · <span class="plate">${dv?esc(dv.plate):'01 KG 245 AKB'}</span></div></div></div>
  <div class="steps">${STEPS.map((s,i)=>`<div class="st ${i<S.step?'done':i===S.step?'now':''}"><i></i><span>${s}</span><span style="font-size:12px">${i===0?'':i===1?nearest().n.replace(/Карьер |Склад /,''):''}</span></div>`).join('')}</div>
  <div class="sum"><div><span>${MATS[S.mat].n} ${P.fr}, ${S.t} т · ${['Наличные','Карта','Элсом','MBank'][S.pay]}</span><span>${fmt(P.total)} с</span></div></div>
  ${S.step>=4?`<button class="go" data-act="new"><span>Оценить и заказать ещё</span><span>★★★★★</span></button>`:`<div class="btns"><button data-act="call">Позвонить</button><button data-act="chat">Чат</button><button data-act="cancel">Отменить</button></div>`}
- <div class="note" id="callnote" hidden>Номер водителя: +996 555 245 245</div>`}
+ <div class="note" id="callnote" hidden>Номер водителя: ${dv?esc(dv.phone):'+996 555 245 245'}</div>`}
 function hist(){return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>Мои заказы</h3>${HIST.map(h=>`<div class="card"><div class="t"><span>${h.m}</span><span>${h.p} с</span></div><div class="s">${h.d} · ${h.a}</div><span class="ok">Выполнен</span></div>`).join('')}<div class="note">Повторите любой заказ в один тап</div>`}
-function driver(){return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>Заявки рядом</h3><div class="card" style="display:flex;justify-content:space-between"><span>Сегодня заработано</span><b>11 570 с · 3 рейса</b></div>
- ${JOBS.map((j,i)=>`<div class="card"><div class="t"><span>${j.m}</span><span>${j.p} с</span></div><div class="s">${j.r} · ${j.km} км</div><div class="btns" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-job="${i}" style="background:var(--red);color:#111">Принять</button><button>Пропустить</button></div></div>`).join('')}`}
+function driver(){return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>Водителям</h3>
+ <div class="card"><div class="t"><span>Приложение ГРУЗ24 Водитель</span></div><div class="s">Заказы рядом на карте, принять в один тап, навигация до карьера и до клиента, заработок за день. Клиент видит ваш самосвал на карте.</div></div>
+ ${window.GRUZ24_ROLE?'<div class="note">Скачайте приложение «ГРУЗ24 Водитель» в App Store или Google Play</div>':'<button class="go" data-role="driver"><span>Открыть приложение водителя</span><span aria-hidden="true">→</span></button>'}
+ <div class="note">На линии сейчас: ${onlineDrivers()} · связь ${SYNC.mode==='cloud'?'онлайн':'на этом устройстве'}</div>`}
 function prof(){return `<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div><h3>Айбек Т.</h3><div class="card"><div class="t"><span>Мои адреса</span></div><div class="s">Дом · ул. Ахунбаева, 120<br>Стройка · мкр Джал, 23</div></div><div class="card"><div class="t"><span>Для компаний</span></div><div class="s">Договор, безнал, акты и счета-фактуры, отчёт по рейсам</div></div><div class="card"><div class="t"><span>Стать водителем</span></div><div class="s">Самосвал от 5 т · заявки рядом с вами</div></div>`}
 const NAV=[['order','Заказ','M3 11l9-7 9 7v9H3z'],['hist','История','M12 7v5l3 3M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'],['drv','Водителям','M3 14h12l2-6h3l1 6v3H3zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],['prof','Профиль','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9c0-4 4-6 8-6s8 2 8 6']];
-function render(){const sh=$('#sheet');sh.innerHTML=S.tab==='order'?(S.phase==='form'?form():track()):S.tab==='hist'?hist():S.tab==='drv'?driver():prof();
+function render(){if(ROLE==='driver')return renderDriver();const sh=$('#sheet');sh.innerHTML=S.tab==='order'?(S.phase==='form'?form():track()):S.tab==='hist'?hist():S.tab==='drv'?driver():prof();
  $('#nav').innerHTML=NAV.map(([k,n,d])=>`<button data-tab="${k}" ${S.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${n}</button>`).join('');
  fitSheet();SHOW.route=S.tab==='order'?(S.phase==='form'?.55:.95):0;SHOW.pin=S.tab==='order';SHOW.my=S.tab==='order'&&S.phase==='ride'}
 $('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab){S.tab=d.tab}else if(d.mat!==undefined){S.mat=+d.mat;S.fr=Math.min(1,MATS[S.mat].fr.length-1)}else if(d.fr!==undefined)S.fr=+d.fr;
  else if(d.q){S.t=Math.max(1,Math.min(100,S.t+ (+d.q)*(S.t>=10?5:1)))}else if(d.tr!==undefined)S.truck=+d.tr;else if(d.pay!==undefined)S.pay=+d.pay;
- else if(b.id==='go'){S.phase='search';S.step=0;S.prog=0;setTimeout(()=>{if(S.phase==='search'){S.phase='ride';render()}},2200)}
+ else if(b.id==='go'){placeOrder();return}
+ else if(d.role){setRole(d.role);return}
  else if(d.act==='expand'){snap('mid');return}
- else if(d.act==='cancel'||d.act==='new'){S.phase='form';S.step=0}else if(d.act==='call'){const n=$('#callnote');if(n)n.hidden=false;return}
+ else if(d.act==='cancel'||d.act==='new'){if(d.act==='cancel'&&S.order&&ORD[S.order]&&ORD[S.order].status!=='done')SYNC.write('orders',S.order,{status:'cancelled'});clearTimeout(S.waitTo);S.order=null;S.live=false;LIVEPOS=null;S.phase='form';S.step=0}else if(d.act==='call'){const n=$('#callnote');if(n)n.hidden=false;return}
  else if(d.act==='chat'){toast('Водитель: «Выезжаю на карьер, буду через 15 минут»');return}else if(d.job!==undefined){toast('Заявка принята · маршрут построен');JOBS.splice(+d.job,1)}
  else if(d.sg!==undefined){const o=SUG[+d.sg];if(o){if(o.i!==undefined)pickAddr(o.i);else pickPoint(o.x,o.y,o.label+' (примерно)')}return}
  else if(b.id==='theme'){setTheme(THEME==='dark'?'light':'dark');return}
@@ -380,11 +399,166 @@ addEventListener('resize',fitSheet);
  SHEET.addEventListener('touchend',e=>{if(tch&&tch.on){const t=e.changedTouches[0];end(t.clientY)}tch=null});
 }
 function toast(t){const x=document.createElement('div');x.className='toast';x.textContent=t;$('#app').appendChild(x);setTimeout(()=>x.remove(),2400)}
+// ---------- link between the two apps: orders and drivers ----------
+// cloud: the artifact's shared database (live across phones); otherwise this device (tabs and role switch share it)
+const DEVID=(()=>{try{let v=localStorage.getItem('gruz24-dev');if(!v){v='d'+Math.random().toString(36).slice(2,10);localStorage.setItem('gruz24-dev',v)}return v}catch(e){return'd'+Math.random().toString(36).slice(2,10)}})();
+const ORD={},DRVS={};
+const SYNC={mode:'local',db:null,bc:null,pend:{},busy:{},
+ init(){try{this.bc=new BroadcastChannel('gruz24')}catch(e){}if(this.bc)this.bc.onmessage=()=>this.loadLocal();addEventListener('storage',e=>{if(e.key==='gruz24-bus')this.loadLocal()});this.loadLocal();
+  try{const c=window.claude;if(c&&c.use)c.use('db').then(db=>{if(!db)return;this.db=db;this.mode='cloud';this.watch()}).catch(()=>{})}catch(e){}},
+ watch(){const db=this.db,since=Date.now()-6*3600e3;
+  db.collection('orders').orderBy('created','desc').limit(40).onSnapshot(s=>{for(const k in ORD)delete ORD[k];s.docs.forEach(d=>{const o=d.data();if(o&&o.created>since)ORD[d.id]=o});onSync()},()=>{this.mode='local';this.loadLocal()});
+  db.collection('drivers').onSnapshot(s=>{for(const k in DRVS)delete DRVS[k];s.docs.forEach(d=>{DRVS[d.id]=d.data()});onSync()},()=>{})},
+ loadLocal(){if(this.mode==='cloud')return;let st={};try{st=JSON.parse(localStorage.getItem('gruz24-bus')||'{}')}catch(e){}
+  for(const k in ORD)delete ORD[k];for(const k in DRVS)delete DRVS[k];Object.assign(ORD,st.orders||{});Object.assign(DRVS,st.drivers||{});onSync()},
+ saveLocal(){const since=Date.now()-6*3600e3;for(const k in ORD)if(ORD[k].created<since)delete ORD[k];try{localStorage.setItem('gruz24-bus',JSON.stringify({orders:ORD,drivers:DRVS}))}catch(e){}if(this.bc)this.bc.postMessage(1)},
+ // one write at a time per document; patches made meanwhile are merged into the next write
+ write(col,id,patch,full){const map=col==='orders'?ORD:DRVS;map[id]=full?{...patch}:{...(map[id]||{}),...patch};
+  if(this.mode!=='cloud'){this.saveLocal();onSync();return Promise.resolve()}
+  const key=col+'/'+id;this.pend[key]={...(this.pend[key]||{}),...patch,_full:full||this.pend[key]?._full};onSync();return this.flush(key)},
+ async flush(key){if(this.busy[key])return;this.busy[key]=true;
+  while(this.pend[key]){const p=this.pend[key];delete this.pend[key];const full=p._full;delete p._full;const ref=this.db.doc(key);
+   try{if(full)await ref.set(p);else await ref.update(p)}catch(e){try{const [c,i]=key.split('/');await ref.set({...((c==='orders'?ORD:DRVS)[i]||{}),...p})}catch(e2){}}}
+  this.busy[key]=false},
+ async claim(id,patch){const o=ORD[id];if(!o||o.status!=='new')return false;
+  if(this.mode==='cloud'){const ref=this.db.doc('orders/'+id);try{const l=await ref.acquire({holder:DEVID,ttlMs:4000});if(!l.acquired)return false;const s=await ref.get();if(!s.exists||s.data().status!=='new')return false}catch(e){return false}}
+  await this.write('orders',id,patch);return true}};
+const onlineDrivers=()=>Object.values(DRVS).filter(d=>d.online&&Date.now()-(d.seen||0)<300e3).length;
+function onSync(){if(ROLE==='driver')drvSync();else cliSync()}
+
+// ---------- client side of the link ----------
+const LSTEP={accepted:0,loading:1,driving:2,unloading:3,done:4};let LIVEPOS=null;
+function placeOrder(){const P=price(S.truck),q=nearest(),id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const o={id,created:Date.now(),status:'new',mat:S.mat,matName:MATS[S.mat].n,fr:P.fr,t:S.t,truck:S.truck,truckName:TRUCKS[S.truck].n,trips:P.trips,
+  q:{n:q.n,x:q.x,y:q.y},dest:{x:Math.round(S.dest.x),y:Math.round(S.dest.y)},addr:S.addr,km:+km().toFixed(1),total:Math.round(P.total),pay:Math.round(P.del*.9),
+  payMethod:['Наличные','Карта','Элсом','MBank'][S.pay],client:'Айбек Т.',phone:'+996 700 120 120',by:DEVID};
+ S.order=id;S.live=false;S.phase='search';S.step=0;S.prog=0;SYNC.write('orders',id,o,true);
+ const n=onlineDrivers();S.wait=n?90:6;S.waitT0=Date.now();
+ clearTimeout(S.waitTo);S.waitTo=setTimeout(()=>{if(S.phase==='search'&&S.order===id&&!S.live){const oo=ORD[id];if(oo&&oo.status==='new')SYNC.write('orders',id,{status:'demo'});S.phase='ride';render();if(n)toast('Свободных машин нет · показываем демо-поездку')}},S.wait*1000);render()}
+function cliSync(){const o=S.order&&ORD[S.order];if(!o)return;
+ if(o.status in LSTEP&&o.driver){const was=S.live,st=LSTEP[o.status];S.live=true;if(o.pos)LIVEPOS=o.pos;
+  if(S.phase!=='ride'||S.step!==st||!was){S.phase='ride';S.step=st;S.prog=0;if(!was)toast('Водитель '+o.driver.name+' принял заказ');if(S.tab==='order')render()}}
+ else if(o.status==='new'&&S.live){S.live=false;S.phase='search';toast('Водитель отказался · ищем другого');render()}}
+
+// ---------- driver app ----------
+const DS={online:false,job:null,sel:null,tab:'jobs',pos:null,drive:null,hidden:new Set(),lastPush:0,seenIds:new Set(),
+ prof:{name:'Азамат К.',plate:'01 KG 245 AKB',truck:2,phone:'+996 555 245 245'},earn:[]};
+try{const v=JSON.parse(localStorage.getItem('gruz24-driver')||'null');if(v){Object.assign(DS.prof,v.prof||{});DS.earn=v.earn||[];DS.online=!!v.online;DS.job=v.job||null;DS.pos=v.pos||null}}catch(e){}
+const saveDS=()=>{try{localStorage.setItem('gruz24-driver',JSON.stringify({prof:DS.prof,earn:DS.earn.slice(-60),online:DS.online,job:DS.job,pos:DS.pos}))}catch(e){}};
+function routeXY(ax,ay,bx,by){if(!MD)return{pts:[[ax,ay],[bx,by]],len:Math.hypot(bx-ax,by-ay)};const p=dijkstra(nearNode(ax,ay),nearNode(bx,by));const pts=[[ax,ay]];if(p)p.forEach(v=>pts.push([NODES[2*v],NODES[2*v+1]]));pts.push([bx,by]);
+ let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return{pts,len:L}}
+const dkm=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)/1000;
+const SPEED=35/3.6;   // m/s for ETA
+function myXY(){return DS.pos?{x:DS.pos[0],y:DS.pos[1]}:{x:QUARRY[2].x+900,y:QUARRY[2].y+400}}
+function newJobs(){const me=myXY();return Object.values(ORD).filter(o=>o.status==='new'&&!DS.hidden.has(o.id)&&Date.now()-o.created<3600e3).sort((a,b)=>dkm(a.q,me)-dkm(b.q,me))}
+function drvSync(){if(!DS.online&&!DS.job){if(DS.tab==='jobs')render();return}
+ const fresh=newJobs().filter(o=>!DS.seenIds.has(o.id));fresh.forEach(o=>DS.seenIds.add(o.id));
+ if(fresh.length&&DS.online&&!DS.job&&DS.booted){toast('Новый заказ: '+fresh[0].matName+', '+fresh[0].t+' т · '+fmt(fresh[0].pay)+' с');try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}
+ DS.booted=true;
+ const j=DS.job&&ORD[DS.job];if(DS.job&&j&&(j.status==='cancelled'||(j.driver&&j.driver.id!==DEVID))){toast(j.status==='cancelled'?'Клиент отменил заказ':'Заказ взял другой водитель');DS.job=null;DS.drive=null;saveDS()}
+ if(DS.tab==='jobs'&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#sheet input')))render()}
+function setOnline(on){DS.online=on;saveDS();pushDriver(true);render();toast(on?'Вы на линии · заказы рядом появятся здесь':'Вы не на линии')}
+function pushDriver(force){const me=myXY();if(!force&&Date.now()-DS.lastBeat<110e3)return;DS.lastBeat=Date.now();
+ SYNC.write('drivers',DEVID,{online:DS.online,seen:Date.now(),name:DS.prof.name,truck:DS.prof.truck,x:Math.round(me.x),y:Math.round(me.y)},true)}
+DS.lastBeat=0;
+async function acceptJob(id){const o=ORD[id];if(!o)return;const me=myXY(),r=routeXY(me.x,me.y,o.q.x,o.q.y),eta=Math.round((r.len+routeXY(o.q.x,o.q.y,o.dest.x,o.dest.y).len)/SPEED/60+12);
+ const ok=await SYNC.claim(id,{status:'accepted',accepted:Date.now(),driver:{id:DEVID,name:DS.prof.name,plate:DS.prof.plate,truck:TRUCKS[DS.prof.truck].m+' · '+TRUCKS[DS.prof.truck].n,phone:DS.prof.phone,rating:'4,9'},pos:[Math.round(me.x),Math.round(me.y),0],eta});
+ if(!ok){toast('Этот заказ уже взял другой водитель');render();return}
+ DS.job=id;DS.sel=null;startLeg(me,o.q);saveDS();render();fitJob()}
+function startLeg(a,b){const r=routeXY(a.x,a.y,b.x,b.y);DS.drive={pts:r.pts,len:r.len,prog:0,dur:Math.max(10,Math.min(40,r.len/1000*2.2))}}
+const NEXT={accepted:['loading','Я на карьере · начать погрузку'],loading:['driving','Загрузился · еду к клиенту'],driving:['unloading','Приехал · выгружаю'],unloading:['done','Выгрузил · завершить заказ']};
+function advance(){const o=ORD[DS.job];if(!o)return;const nx=NEXT[o.status];if(!nx)return;const me=myXY();const patch={status:nx[0]};
+ if(nx[0]==='loading'){DS.pos=[o.q.x,o.q.y,0];DS.drive=null;patch.pos=[o.q.x,o.q.y,0];patch.eta=Math.round(routeXY(o.q.x,o.q.y,o.dest.x,o.dest.y).len/SPEED/60+10)}
+ if(nx[0]==='driving'){startLeg(o.q,o.dest);patch.eta=Math.round(DS.drive.len/SPEED/60)}
+ if(nx[0]==='unloading'){DS.pos=[o.dest.x,o.dest.y,0];DS.drive=null;patch.pos=[o.dest.x,o.dest.y,0];patch.eta=0}
+ if(nx[0]==='done'){patch.done=Date.now();DS.earn.push({t:Date.now(),sum:o.pay,m:o.matName+', '+o.t+' т',a:o.addr});DS.job=null;DS.drive=null;toast('Заказ выполнен · +'+fmt(o.pay)+' с')}
+ SYNC.write('orders',o.id,patch);saveDS();render()}
+function dropJob(){const o=ORD[DS.job];if(o)SYNC.write('orders',o.id,{status:'new',driver:null,pos:null});DS.hidden.add(DS.job);DS.job=null;DS.drive=null;saveDS();render();toast('Вы отказались от заказа')}
+function demoJob(){if(!MD)return;const roads=MD.roads.filter(r=>r[0]>=3&&r[0]<=4&&r[2]>436000&&r[2]<466000&&r[3]>37000&&r[3]<55000);const r=roads[Math.floor(Math.random()*roads.length)]||MD.roads[0];
+ const k=2+2*Math.floor((r.length-2)/4),dest={x:r[k],y:r[k+1]},q=QUARRY.reduce((a,b)=>Math.hypot(b.x-dest.x,b.y-dest.y)<Math.hypot(a.x-dest.x,a.y-dest.y)?b:a);
+ const mi=Math.floor(Math.random()*4),t=[10,15,20,25][Math.floor(Math.random()*4)],ai=addrAt(dest.x,dest.y);const len=routeXY(q.x,q.y,dest.x,dest.y).len/1000;
+ const id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ SYNC.write('orders',id,{id,created:Date.now(),status:'new',mat:mi,matName:MATS[mi].n,fr:MATS[mi].fr[0][0],t,truck:2,truckName:TRUCKS[2].n,trips:Math.ceil(t/TRUCKS[2].cap),q:{n:q.n,x:q.x,y:q.y},dest:{x:dest.x,y:dest.y},
+  addr:ai!==null?addrName(ai):(r[1]?dispSt(r[1]):'Точка на карте'),km:+len.toFixed(1),total:0,pay:Math.round((2200+len*80)*Math.ceil(t/10)*.9),payMethod:'Наличные',client:'Тестовый клиент',phone:'+996 700 000 000',by:DEVID,test:true},true)}
+function fitJob(){const o=ORD[DS.job];if(!o)return;const me=myXY(),xs=[me.x,o.q.x,o.dest.x],ys=[me.y,o.q.y,o.dest.y];const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const r=cvs.getBoundingClientRect(),st=$('#sheet').getBoundingClientRect().top-r.top,top=110,h=Math.max(120,st-top-30);V.s=Math.min(2,Math.min((CW-80)/Math.max(1,x1-x0),h/Math.max(1,y1-y0)));V.cx=(x0+x1)/2;V.cy=(y0+y1)/2+(CH/2-(top+h/2))/V.s;clampV()}
+function focusJob(o){const r=cvs.getBoundingClientRect(),st=$('#sheet').getBoundingClientRect().top-r.top;V.s=Math.max(V.s,.35);V.cx=o.dest.x;V.cy=o.dest.y+(CH/2-Math.max(80,st/2))/V.s;clampV()}
+const G=`<div class="grab" role="button" aria-label="Развернуть или свернуть панель"></div>`;
+const linkNote=()=>`<div class="link"><i class="${SYNC.mode==='cloud'?'on':''}"></i>${SYNC.mode==='cloud'?'Связь с приложением клиента: онлайн':'Связь с приложением клиента: на этом устройстве'}</div>`;
+function dJobs(){const o=DS.job&&ORD[DS.job];
+ if(o){const nx=NEXT[o.status],me=myXY(),toQ=o.status==='accepted',tgt=toQ?o.q:o.dest,dist=DS.drive?DS.drive.len*(1-DS.drive.prog)/1000:dkm(me,tgt);
+  const title={accepted:'Едем на карьер',loading:'Погрузка',driving:'Везём клиенту',unloading:'Выгрузка'}[o.status]||'Заказ';
+  return `${G}<h3>${title}${DS.drive&&dist>.05?` · ${dist.toFixed(1).replace('.',',')} км`:''}</h3>
+  <div class="card"><div class="t"><span>${esc(o.matName)} ${esc(o.fr)}, ${o.t} т</span><span>${fmt(o.pay)} с</span></div>
+  <div class="leg"><i style="background:#a07a3a"></i><div><small>Погрузка</small><b>${esc(o.q.n)}</b></div></div>
+  <div class="leg"><i style="background:var(--red)"></i><div><small>Выгрузка · ${esc(o.client)}</small><b>${esc(o.addr)}</b></div></div>
+  <div class="s" style="margin-top:6px">${o.trips>1?o.trips+' рейса · ':''}${String(o.km).replace('.',',')} км от карьера · оплата: ${esc(o.payMethod)}</div></div>
+  <div class="steps">${['accepted','loading','driving','unloading'].map((s,i)=>{const c=LSTEP[o.status];return`<div class="st ${i<c?'done':i===c?'now':''}"><i></i><span>${['К карьеру','Погрузка','В пути к клиенту','Выгрузка'][i]}</span><span></span></div>`}).join('')}</div>
+  <div class="gobar">${nx?`<button class="go" data-dact="next"><span>${nx[1]}</span><span aria-hidden="true">→</span></button>`:''}
+  <div class="btns" style="margin-top:8px"><button data-dact="call">Клиенту</button><button data-dact="nav">Маршрут</button><button data-dact="drop">Отказаться</button></div>
+  <div class="note" id="callnote" hidden>Клиент: ${esc(o.client)} · ${esc(o.phone)}</div></div>`}
+ const st=`<button class="tog ${DS.online?'on':''}" data-dact="online" aria-pressed="${DS.online}"><span class="knob"></span><b>${DS.online?'Вы на линии':'Выйти на линию'}</b><small>${DS.online?'Заказы рядом приходят сюда':'Начните получать заказы'}</small></button>`;
+ const today=DS.earn.filter(e=>new Date(e.t).toDateString()===new Date().toDateString());
+ if(!DS.online)return `${G}${st}<div class="kpis"><div><b>${fmt(today.reduce((a,e)=>a+e.sum,0))} с</b><span>сегодня</span></div><div><b>${today.length}</b><span>заказов</span></div><div><b>4,9 ★</b><span>рейтинг</span></div></div>${linkNote()}`;
+ const L=newJobs(),me=myXY();
+ return `${G}${st}<h3 style="margin-top:10px">Заказы рядом ${L.length?`<span class="cnt">${L.length}</span>`:''}</h3>
+ ${L.length?L.map(o=>{const d=dkm(me,o.q);return `<div class="card job ${DS.sel===o.id?'sel':''}" data-pick="${esc(o.id)}"><div class="t"><span>${esc(o.matName)} ${esc(o.fr)}, ${o.t} т</span><span class="pay">${fmt(o.pay)} с</span></div>
+  <div class="s">${esc(o.q.n)} → ${esc(o.addr)}</div><div class="s">до карьера ${d.toFixed(1).replace('.',',')} км · маршрут ${String(o.km).replace('.',',')} км · ${esc(o.truckName)}${o.test?' · тест':''}</div>
+  <div class="btns" style="grid-template-columns:2fr 1fr;margin-top:8px"><button data-acc="${esc(o.id)}" class="accept">Принять</button><button data-skip="${esc(o.id)}">Скрыть</button></div></div>`}).join('')
+ :`<div class="card" style="text-align:center"><div class="s">Новых заказов пока нет.<br>Сделайте заказ в приложении клиента — он появится здесь сразу.</div></div>`}
+ <button class="chip" data-dact="demo" style="width:100%;margin:2px 0 6px">+ Тестовый заказ</button>${linkNote()}`}
+function dEarn(){const day=new Date().toDateString(),today=DS.earn.filter(e=>new Date(e.t).toDateString()===day),sum=today.reduce((a,e)=>a+e.sum,0);
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const s=DS.earn.filter(e=>new Date(e.t).toDateString()===d.toDateString()).reduce((a,e)=>a+e.sum,0);return{d,s}}),mx=Math.max(1,...days.map(x=>x.s));
+ return `${G}<h3>Заработок</h3><div class="kpis"><div><b>${fmt(sum)} с</b><span>сегодня</span></div><div><b>${today.length}</b><span>заказов</span></div><div><b>${fmt(days.reduce((a,x)=>a+x.s,0))} с</b><span>за 7 дней</span></div></div>
+ <div class="bars" role="img" aria-label="Заработок по дням за неделю">${days.map(x=>`<div><i style="height:${Math.round(4+x.s/mx*66)}px"></i><span>${['вс','пн','вт','ср','чт','пт','сб'][x.d.getDay()]}</span></div>`).join('')}</div>
+ ${DS.earn.slice().reverse().slice(0,12).map(e=>`<div class="card"><div class="t"><span>${esc(e.m)}</span><span>+${fmt(e.sum)} с</span></div><div class="s">${new Date(e.t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(e.a)}</div></div>`).join('')||'<div class="note">Выполненные заказы появятся здесь</div>'}
+ <div class="note">Комиссия сервиса 10% уже вычтена</div>`}
+function dProf(){const p=DS.prof;return `${G}<h3>Профиль водителя</h3>
+ <div class="drv"><div class="ava">${esc(p.name.split(' ').map(w=>w[0]||'').join('').slice(0,2))}</div><div style="flex:1"><b>${esc(p.name)} · ★ 4,9</b><div style="font-size:13px;color:var(--mut)">${TRUCKS[p.truck].m} · ${TRUCKS[p.truck].n} · <span class="plate">${esc(p.plate)}</span></div></div></div>
+ <label class="fld">Имя<input data-pf="name" value="${esc(p.name)}" autocomplete="name"></label>
+ <label class="fld">Госномер<input data-pf="plate" value="${esc(p.plate)}"></label>
+ <div class="row" role="group" aria-label="Машина" style="margin-top:6px">${TRUCKS.map((t,i)=>`<button class="chip" data-ptr="${i}" aria-pressed="${i===p.truck}">${t.m} · ${t.n}</button>`).join('')}</div>
+ <div class="card"><div class="t"><span>Документы</span><span class="ok">Проверены</span></div><div class="s">Водительское удостоверение · техпаспорт · фото машины</div></div>
+ ${window.GRUZ24_ROLE?'':`<button class="chip" data-role="client" style="width:100%;margin:4px 0 8px">Перейти в приложение клиента</button>`}${linkNote()}`}
+const DNAV=[['jobs','Заказы','M4 6h16M4 12h16M4 18h10'],['earn','Заработок','M3 17l6-6 4 4 8-8M15 7h6v6'],['dprof','Профиль','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9c0-4 4-6 8-6s8 2 8 6']];
+function renderDriver(){const sh=$('#sheet');sh.innerHTML=DS.tab==='jobs'?dJobs():DS.tab==='earn'?dEarn():dProf();
+ $('#nav').innerHTML=DNAV.map(([k,n,d])=>`<button data-dtab="${k}" ${DS.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${n}</button>`).join('');
+ $('#nav').style.gridTemplateColumns='repeat(3,1fr)';fitSheet();SHOW.route=0;SHOW.pin=false;SHOW.my=false;SHOW.me=false}
+function applyRole(){document.documentElement.dataset.role=ROLE;$('#rtag').hidden=ROLE!=='driver';$('#citybtn').hidden=ROLE==='driver';$('#me').textContent=ROLE==='driver'?(DS.prof.name[0]||'В'):'А';
+ if(ROLE!=='driver')$('#nav').style.gridTemplateColumns=''}
+function setRole(r){ROLE=r;try{localStorage.setItem('gruz24-role',r)}catch(e){}applyRole();if(r==='driver'){DS.booted=false;drvSync();pushDriver(true);if(DS.job)fitJob()}else cliSync();snap('mid');render()}
+$('#app').addEventListener('click',e=>{if(ROLE!=='driver')return;const b=e.target.closest('button,[data-pick]');if(!b)return;const d=b.dataset;if(d.city||b.id==='citybtn'||d.act==='expand')return;e.stopImmediatePropagation();
+ if(d.dtab){DS.tab=d.dtab;render();return}
+ if(d.dact==='online')return setOnline(!DS.online);if(d.dact==='demo'){demoJob();return}if(d.dact==='next')return advance();if(d.dact==='drop')return dropJob();
+ if(d.dact==='call'){const n=$('#callnote');if(n)n.hidden=false;return}if(d.dact==='nav'){fitJob();return}
+ if(d.acc)return acceptJob(d.acc);if(d.skip){DS.hidden.add(d.skip);render();return}
+ if(d.pick){DS.sel=d.pick;const o=ORD[d.pick];if(o)focusJob(o);render();return}
+ if(d.ptr!==undefined){DS.prof.truck=+d.ptr;saveDS();render();return}if(d.role){setRole(d.role);return}
+ if(b.id==='me'){DS.tab='dprof';render();return}
+ if(b.id==='theme'){setTheme(THEME==='dark'?'light':'dark');return}if(d.z){zoom(+d.z);return}if(b.id==='loc'){const m=myXY();V.cx=m.x;V.cy=m.y;V.s=Math.max(V.s,.5);clampV();return}},true);
+document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.pf;if(f&&ROLE==='driver'){DS.prof[f]=e.target.value.trim()||DS.prof[f];saveDS();pushDriver(true);applyRole();render()}});
+function drvTap(p){let best=null,bd=40/V.s;for(const o of newJobs()){const d=Math.hypot(o.dest.x-p.x,o.dest.y-p.y);if(d<bd){bd=d;best=o}}if(best){DS.sel=best.id;DS.tab='jobs';render()}}
+function pinAt(x,y,col,label,big){const s=big?1:.72;octx.save();octx.translate(x,y);octx.scale(s,s);octx.fillStyle='rgba(0,0,0,.25)';octx.beginPath();octx.ellipse(0,2,8,3.5,0,0,7);octx.fill();octx.fillStyle=col;octx.beginPath();octx.moveTo(0,0);octx.bezierCurveTo(-15,-20,-15,-40,0,-41);octx.bezierCurveTo(15,-40,15,-20,0,0);octx.fill();
+ octx.fillStyle='#111';octx.beginPath();octx.arc(0,-27,6,0,7);octx.fill();octx.restore();if(label){octx.font='800 12px Onest, system-ui, sans-serif';const w=octx.measureText(label).width+12;octx.fillStyle='#111';octx.beginPath();octx.roundRect(x-w/2,y-41*s-24,w,20,10);octx.fill();octx.fillStyle='#fff';octx.textAlign='center';octx.fillText(label,x,y-41*s-10)}}
+function line(pts,col,w,dash){octx.save();octx.lineCap='round';octx.lineJoin='round';octx.setLineDash(dash||[]);octx.beginPath();pts.forEach(([x,y],i)=>i?octx.lineTo(SX(x),SY(y)):octx.moveTo(SX(x),SY(y)));octx.strokeStyle='#fff';octx.lineWidth=w+4;if(!dash)octx.stroke();octx.strokeStyle=col;octx.lineWidth=w;octx.stroke();octx.restore()}
+function drawDriverOverlay(){const me=myXY(),o=DS.job&&ORD[DS.job];
+ if(o){if(DS.drive)line(DS.drive.pts.slice(Math.max(0,Math.floor(DS.drive.prog*DS.drive.pts.length)-1)),'#f2a20c',6);pinAt(SX(o.dest.x),SY(o.dest.y),'#f2a20c',o.t+' т',true)}
+ else if(DS.online)for(const j of newJobs()){const sel=DS.sel===j.id;if(sel){const r=j._r||(j._r=routeXY(j.q.x,j.q.y,j.dest.x,j.dest.y));line(r.pts,'#f2a20c',4,[2,9])}pinAt(SX(j.dest.x),SY(j.dest.y),sel?'#f2a20c':'#e9b44c',fmt(j.pay)+' с',sel)}
+ const x=SX(me.x),y=SY(me.y);octx.fillStyle=DS.online||o?'rgba(242,162,12,.22)':'rgba(120,120,120,.2)';octx.beginPath();octx.arc(x,y,24,0,7);octx.fill();truckAt(me.x,me.y,DS.pos?DS.pos[2]||0:0,DS.online||o?'#f2a20c':'#8a8f98')}
+function driverTick(dt){const o=DS.job&&ORD[DS.job];if(DS.online)pushDriver(false);
+ if(o&&!DS.drive&&MD&&(o.status==='accepted'||o.status==='driving'))startLeg(myXY(),o.status==='accepted'?o.q:o.dest);
+ if(o&&DS.drive&&DS.drive.prog<1&&(o.status==='accepted'||o.status==='driving')){DS.drive.prog=Math.min(1,DS.drive.prog+dt/DS.drive.dur);DS.pos=along(DS.drive.pts,DS.drive.prog);
+  if(Date.now()-DS.lastPush>2500||DS.drive.prog>=1){DS.lastPush=Date.now();const rem=DS.drive.len*(1-DS.drive.prog),eta=Math.max(1,Math.round(rem/SPEED/60+(o.status==='accepted'?10+(o.km*1000)/SPEED/60:0)));
+   SYNC.write('orders',o.id,{pos:[Math.round(DS.pos[0]),Math.round(DS.pos[1]),+DS.pos[2].toFixed(2)],eta});saveDS();const h=$('#sheet h3');if(h&&DS.tab==='jobs')h.textContent=(o.status==='accepted'?'Едем на карьер':'Везём клиенту')+(rem>50?' · '+(rem/1000).toFixed(1).replace('.',',')+' км':'')}
+  if(DS.drive.prog>=1){toast(o.status==='accepted'?'Вы на карьере':'Вы у клиента');render()}}}
+
 // ---------- motion: idle fleet + my truck on the route ----------
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(!RM&&MD)stepFleet(dt);
- if(S.phase==='ride'&&S.step<4){S.prog=Math.min(1,S.prog+dt/(S.step===1?3:9));const pts=routePts(),q=nearest();
+ if(ROLE==='driver')driverTick(dt);
+ else if(S.phase==='ride'&&S.live){if(LIVEPOS){if(!MYPOS)MYPOS=[...LIVEPOS];const k=Math.min(1,dt*1.5);MYPOS=[MYPOS[0]+(LIVEPOS[0]-MYPOS[0])*k,MYPOS[1]+(LIVEPOS[1]-MYPOS[1])*k,LIVEPOS[2]||0]}}
+ else if(S.phase==='ride'&&S.step<4){S.prog=Math.min(1,S.prog+dt/(S.step===1?3:9));const pts=routePts(),q=nearest();
   let pos;if(S.step===0)pos=[q.x+(1-S.prog)*300,q.y-(1-S.prog)*150,0];else if(S.step===1)pos=[q.x,q.y,0];else if(S.step===2)pos=along(pts,S.prog);else pos=[S.dest.x,S.dest.y,0];
   MYPOS=pos;
   if(S.prog>=1){S.step++;S.prog=0;if(S.tab==='order')render()}else if(S.tab==='order'&&Math.random()<.05){const h=$('#sheet h3');if(h&&S.step!==1&&S.step<4)h.textContent='Приедет через '+Math.max(1,Math.round(TRUCKS[S.truck].eta*(1-S.prog)*(S.step===0?1:.6)))+' мин'}}
@@ -392,6 +566,7 @@ function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
 const SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
 let THEME='dark';function setTheme(t){THEME=t;document.documentElement.style.colorScheme=t;const b=$('#theme');if(b){b.innerHTML=t==='dark'?SUN:MOON;b.setAttribute('aria-label',t==='dark'?'Светлая тема':'Тёмная тема')}try{localStorage.setItem('gruz24-theme',t)}catch(e){}readColors()}
 try{const v=localStorage.getItem('gruz24-theme');if(v==='light'||v==='dark')THEME=v}catch(e){}setTheme(THEME);
+SYNC.init();applyRole();if(ROLE==='driver')pushDriver(true);
 drawMap();render();requestAnimationFrame(tick);
 }
 </script>
