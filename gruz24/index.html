@@ -358,7 +358,7 @@ function prof(){return `<div class="grab" role="button" aria-label="Развер
 let OWNER=null;const ownerOK=()=>!window.GRUZ24_ROLE&&(SYNC.mode==='cloud'?OWNER===true:true);
 function ownerCard(){const ds=Object.values(DRVS).filter(d=>d.reg==='ok'),fees=ds.reduce((a,d)=>a+(d.fees||0),0),tops=ds.reduce((a,d)=>a+(d.tops||0),0),bal=ds.reduce((a,d)=>a+(d.bal||0),0),on=ds.filter(d=>d.online&&Date.now()-(d.seen||0)<300e3).length;
  return `<div class="own"><div class="t"><span>Панель владельца ГРУЗ24</span><small>${SYNC.mode==='cloud'?'видите только вы':'прототип'}</small></div>
- <div class="kpis"><div><b>${fmt(fees)} с</b><span>доход 10%</span></div><div><b>${fmt(tops)} с</b><span>пополнения</span></div><div><b>${ds.length} · ${on}</b><span>водителей · на линии</span></div></div>
+ <div class="kpis"><div><b>${fmt(fees)} с</b><span>доход сервиса</span></div><div><b>${fmt(tops)} с</b><span>пополнения</span></div><div><b>${ds.length} · ${on}</b><span>водителей · на линии</span></div></div>
  <div class="s">Остаток на балансах водителей: ${fmt(bal)} с</div>
  ${ds.slice(0,8).map(d=>`<div class="txr"><div><b>${esc(d.name||'Водитель')} · ${esc(d.plate||'')}</b><small>${d.orders||0} заказов · комиссия ${fmt(d.fees||0)} с</small></div><span>${fmt(d.bal||0)} с</span></div>`).join('')||'<div class="note">Зарегистрированных водителей пока нет</div>'}</div>`}
 const NAV=[['order','Заказ','M3 11l9-7 9 7v9H3z'],['hist','История','M12 7v5l3 3M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'],['drv','Водителям','M3 14h12l2-6h3l1 6v3H3zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],['prof','Профиль','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9c0-4 4-6 8-6s8 2 8 6']];
@@ -460,10 +460,11 @@ const o=S.order&&ORD[S.order];if(!o)return;
  else if(o.status==='new'&&S.live){S.live=false;S.phase='search';toast('Водитель отказался · ищем другого');render()}}
 
 // ---------- driver app ----------
-const FEE=.10,MINBAL=200,TOPS=[500,1000,2000,5000],PMS=['Элсом','MBank','О!Деньги','Банковская карта','Терминал Pay24'];
+const FEE=.07,FMIN=500,FMAX=1000,MINBAL=500,TOPS=[500,1000,2000,5000],PMS=['Элсом','MBank','О!Деньги','Банковская карта','Терминал Pay24'];
 const DS={online:false,job:null,sel:null,tab:'jobs',pos:null,drive:null,hidden:new Set(),lastPush:0,seenIds:new Set(),
  prof:{name:'',plate:'',truck:2,phone:'',model:'',city:'Бишкек'},earn:[],bal:0,tx:[],reg:{step:0,status:'none',f:{},docs:{}},top:{amt:1000,pm:0,busy:false}};
-const tot=o=>Math.round(o.total||o.pay||0),feeOf=o=>Math.round(tot(o)*FEE);
+const tot=o=>Math.round(o.total||o.pay||0),feeOf=o=>Math.min(FMAX,Math.max(FMIN,Math.round(tot(o)*FEE)));
+const FEETXT='7% от заказа (от 500 до 1 000 с)';
 try{const v=JSON.parse(localStorage.getItem('gruz24-driver2')||'null');if(v){Object.assign(DS.prof,v.prof||{});DS.earn=v.earn||[];DS.online=!!v.online;DS.job=v.job||null;DS.pos=v.pos||null;DS.bal=v.bal||0;DS.tx=v.tx||[];if(v.reg)DS.reg={...DS.reg,...v.reg,docs:v.reg.docs||{},f:v.reg.f||{}}}}catch(e){}
 const saveDS=()=>{try{localStorage.setItem('gruz24-driver2',JSON.stringify({prof:DS.prof,earn:DS.earn.slice(-80),online:DS.online,job:DS.job,pos:DS.pos,bal:DS.bal,tx:DS.tx.slice(-80),reg:{step:DS.reg.step,status:DS.reg.status,docs:DS.reg.docs,f:{...DS.reg.f,code:''}}}))}catch(e){}};
 const regOK=()=>DS.reg.status==='ok';
@@ -492,8 +493,8 @@ async function acceptJob(id){const o=ORD[id];if(!o)return;const fee=feeOf(o);
  const me=myXY(),r=routeXY(me.x,me.y,o.q.x,o.q.y),eta=Math.round((r.len+routeXY(o.q.x,o.q.y,o.dest.x,o.dest.y).len)/SPEED/60+12);
  const ok=await SYNC.claim(id,{status:'accepted',accepted:Date.now(),fee,driver:{id:DEVID,name:DS.prof.name,plate:DS.prof.plate,truck:(DS.prof.model||TRUCKS[DS.prof.truck].m)+' · '+TRUCKS[DS.prof.truck].n,phone:DS.prof.phone,rating:'5,0'},pos:[Math.round(me.x),Math.round(me.y),0],eta});
  if(!ok){toast('Этот заказ уже взял другой водитель');render();return}
- addTx('fee',-fee,'Комиссия 10% · '+o.matName+', '+o.t+' т · заказ '+fmt(tot(o))+' с');DS.jobFee=fee;
- toast('Заказ принят · с баланса списано '+fmt(fee)+' с (10%)');DS.job=id;DS.sel=null;startLeg(me,o.q);saveDS();render();fitJob()}
+ addTx('fee',-fee,'Комиссия · '+o.matName+', '+o.t+' т · заказ '+fmt(tot(o))+' с');DS.jobFee=fee;
+ toast('Заказ принят · с баланса списано '+fmt(fee)+' с');DS.job=id;DS.sel=null;startLeg(me,o.q);saveDS();render();fitJob()}
 function startLeg(a,b){const r=routeXY(a.x,a.y,b.x,b.y);DS.drive={pts:r.pts,len:r.len,prog:0,dur:Math.max(10,Math.min(40,r.len/1000*2.2))}}
 const NEXT={accepted:['loading','Я на карьере · начать погрузку'],loading:['driving','Загрузился · еду к клиенту'],driving:['unloading','Приехал · выгружаю'],unloading:['done','Выгрузил · завершить заказ']};
 function advance(){const o=ORD[DS.job];if(!o)return;const nx=NEXT[o.status];if(!nx)return;const me=myXY();const patch={status:nx[0]};
@@ -522,7 +523,7 @@ function dJobs(){const o=DS.job&&ORD[DS.job];
   <div class="card"><div class="t"><span>${esc(o.matName)} ${esc(o.fr)}, ${o.t} т</span><span>${fmt(tot(o))} с</span></div>
   <div class="leg"><i style="background:#a07a3a"></i><div><small>Погрузка</small><b>${esc(o.q.n)}</b></div></div>
   <div class="leg"><i style="background:var(--red)"></i><div><small>Выгрузка · ${esc(o.client)}</small><b>${esc(o.addr)}</b></div></div>
-  <div class="s" style="margin-top:6px">${o.trips>1?o.trips+' рейса · ':''}${String(o.km).replace('.',',')} км от карьера · клиент платит вам: ${esc(o.payMethod)}</div><div class="s">Комиссия 10% (${fmt(DS.jobFee||feeOf(o))} с) уже списана с баланса</div></div>
+  <div class="s" style="margin-top:6px">${o.trips>1?o.trips+' рейса · ':''}${String(o.km).replace('.',',')} км от карьера · клиент платит вам: ${esc(o.payMethod)}</div><div class="s">Комиссия ${fmt(DS.jobFee||feeOf(o))} с уже списана с баланса</div></div>
   <div class="steps">${['accepted','loading','driving','unloading'].map((s,i)=>{const c=LSTEP[o.status];return`<div class="st ${i<c?'done':i===c?'now':''}"><i></i><span>${['К карьеру','Погрузка','В пути к клиенту','Выгрузка'][i]}</span><span></span></div>`}).join('')}</div>
   <div class="gobar">${nx?`<button class="go" data-dact="next"><span>${nx[1]}</span><span aria-hidden="true">→</span></button>`:''}
   <div class="btns" style="margin-top:8px"><button data-dact="call">Клиенту</button><button data-dact="nav">Маршрут</button><button data-dact="drop">Отказаться</button></div>
@@ -535,30 +536,30 @@ function dJobs(){const o=DS.job&&ORD[DS.job];
  return `${G}${st}<h3 style="margin-top:10px">Заказы рядом ${L.length?`<span class="cnt">${L.length}</span>`:''}</h3>
  ${L.length?L.map(o=>{const d=dkm(me,o.q),f=feeOf(o),can=DS.bal>=f;return `<div class="card job ${DS.sel===o.id?'sel':''}" data-pick="${esc(o.id)}"><div class="t"><span>${esc(o.matName)} ${esc(o.fr)}, ${o.t} т</span><span class="pay">${fmt(tot(o))} с</span></div>
   <div class="s">${esc(o.q.n)} → ${esc(o.addr)}</div><div class="s">до карьера ${d.toFixed(1).replace('.',',')} км · маршрут ${String(o.km).replace('.',',')} км · ${esc(o.truckName)}${o.test?' · тест':''}</div>
-  <div class="s">Комиссия 10%: <b style="color:var(--ink)">${fmt(f)} с</b> — спишется с баланса при принятии</div>
+  <div class="s">Комиссия: <b style="color:var(--ink)">${fmt(f)} с</b> — спишется с баланса при принятии</div>
   <div class="btns" style="grid-template-columns:2fr 1fr;margin-top:8px">${can?`<button data-acc="${esc(o.id)}" class="accept">Принять · −${fmt(f)} с</button>`:`<button data-dtab="bal" class="accept">Пополнить баланс</button>`}<button data-skip="${esc(o.id)}">Скрыть</button></div></div>`}).join('')
  :`<div class="card" style="text-align:center"><div class="s">Новых заказов пока нет.<br>Сделайте заказ в приложении клиента — он появится здесь сразу.</div></div>`}
  <button class="chip" data-dact="demo" style="width:100%;margin:2px 0 6px">+ Тестовый заказ</button>${linkNote()}`}
 function dEarn(){const day=new Date().toDateString(),today=DS.earn.filter(e=>new Date(e.t).toDateString()===day),sum=today.reduce((a,e)=>a+e.sum,0),fee=today.reduce((a,e)=>a+(e.fee||0),0);
  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const s=DS.earn.filter(e=>new Date(e.t).toDateString()===d.toDateString()).reduce((a,e)=>a+e.sum-(e.fee||0),0);return{d,s}}),mx=Math.max(1,...days.map(x=>x.s));
- return `${G}<h3>Заработок</h3><div class="kpis"><div><b>${fmt(sum)} с</b><span>от клиентов</span></div><div><b>−${fmt(fee)} с</b><span>комиссия 10%</span></div><div><b>${fmt(sum-fee)} с</b><span>ваш доход</span></div></div>
+ return `${G}<h3>Заработок</h3><div class="kpis"><div><b>${fmt(sum)} с</b><span>от клиентов</span></div><div><b>−${fmt(fee)} с</b><span>комиссия</span></div><div><b>${fmt(sum-fee)} с</b><span>ваш доход</span></div></div>
  <div class="bars" role="img" aria-label="Доход по дням за неделю">${days.map(x=>`<div><i style="height:${Math.round(4+x.s/mx*66)}px"></i><span>${['вс','пн','вт','ср','чт','пт','сб'][x.d.getDay()]}</span></div>`).join('')}</div>
  ${DS.earn.slice().reverse().slice(0,12).map(e=>`<div class="card"><div class="t"><span>${esc(e.m)}</span><span>+${fmt(e.sum-(e.fee||0))} с</span></div><div class="s">${new Date(e.t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(e.a)}</div><div class="s">заказ ${fmt(e.sum)} с · комиссия ${fmt(e.fee||0)} с</div></div>`).join('')||'<div class="note">Выполненные заказы появятся здесь</div>'}`}
 function dBal(){const T=DS.top,low=DS.bal<MINBAL;
- return `${G}<h3>Баланс</h3><div class="balbig ${low?'low':''}"><small>На балансе</small><b>${fmt(DS.bal)} с</b><span>${low?'Минимум для выхода на линию — '+MINBAL+' с':'С каждого принятого заказа списывается 10%'}</span></div>
+ return `${G}<h3>Баланс</h3><div class="balbig ${low?'low':''}"><small>На балансе</small><b>${fmt(DS.bal)} с</b><span>${low?'Минимум для выхода на линию — '+MINBAL+' с':'С каждого принятого заказа списывается '+FEETXT}</span></div>
  <div class="sub">Сумма пополнения</div><div class="row" role="group" aria-label="Сумма">${TOPS.map(a=>`<button class="chip" data-amt="${a}" aria-pressed="${T.amt===a}">${fmt(a)} с</button>`).join('')}</div>
  <label class="fld">Другая сумма<input data-rf="topamt" inputmode="numeric" placeholder="например 3000" value="${TOPS.includes(T.amt)?'':T.amt}"></label>
  <div class="sub">Способ оплаты</div><div class="pms" role="group" aria-label="Способ оплаты">${PMS.map((m,i)=>`<button data-pm="${i}" aria-pressed="${T.pm===i}">${m}</button>`).join('')}</div>
  <div class="gobar"><button class="go" data-dact="topup" ${T.busy?'disabled':''}><span>${T.busy?'Оплата…':'Пополнить'}</span><span>${fmt(T.amt)} с</span></button></div>
- <div class="card" style="margin-top:8px"><div class="t"><span>Как это работает</span></div><div class="s">Например, вы пополнили 1 000 с. Принимаете заказ на 8 000 с — с баланса списывается 800 с (10%), остаётся 200 с. Деньги за заказ вы получаете от клиента. Если клиент отменит заказ или вы откажетесь до погрузки — комиссия вернётся на баланс.</div></div>
- <div class="sub">История</div>${DS.tx.slice().reverse().slice(0,20).map(x=>`<div class="txr"><div><b>${x.type==='top'?'Пополнение':x.type==='fee'?'Комиссия 10%':x.type==='bonus'?'Бонус':'Возврат комиссии'}</b><small>${esc(x.m)} · ${new Date(x.t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div><span class="${x.sum>0?'pos':'neg'}">${x.sum>0?'+':'−'}${fmt(Math.abs(x.sum))} с</span></div>`).join('')||'<div class="note">Операций пока нет</div>'}`}
+ <div class="card" style="margin-top:8px"><div class="t"><span>Как это работает</span></div><div class="s">Например, вы пополнили 1 000 с. Принимаете заказ на 10 000 с — с баланса списывается 700 с (7%), остаётся 300 с. С заказа до 7 140 с списывается 500 с, с заказа от 14 300 с — 1 000 с. Деньги за заказ вы получаете от клиента. Если клиент отменит заказ или вы откажетесь до погрузки — комиссия вернётся на баланс.</div></div>
+ <div class="sub">История</div>${DS.tx.slice().reverse().slice(0,20).map(x=>`<div class="txr"><div><b>${x.type==='top'?'Пополнение':x.type==='fee'?'Комиссия':x.type==='bonus'?'Бонус':'Возврат комиссии'}</b><small>${esc(x.m)} · ${new Date(x.t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div><span class="${x.sum>0?'pos':'neg'}">${x.sum>0?'+':'−'}${fmt(Math.abs(x.sum))} с</span></div>`).join('')||'<div class="note">Операций пока нет</div>'}`}
 async function topUp(){const T=DS.top;if(T.busy)return;if(!(T.amt>=100&&T.amt<=100000)){toast('Сумма пополнения — от 100 до 100 000 с');return}T.busy=true;render();
  await new Promise(r=>setTimeout(r,1400));T.busy=false;addTx('top',T.amt,PMS[T.pm]);toast('Баланс пополнен на '+fmt(T.amt)+' с');render()}
 function dProf(){const p=DS.prof;return `${G}<h3>Профиль водителя</h3>
  <div class="drv"><div class="ava">${esc(p.name.split(' ').map(w=>w[0]||'').join('').slice(0,2))}</div><div style="flex:1"><b>${esc(p.name)} · ★ 5,0</b><div style="font-size:13px;color:var(--mut)">${esc(p.model||TRUCKS[p.truck].m)} · ${TRUCKS[p.truck].n} · <span class="plate">${esc(p.plate)}</span></div></div></div>
  <div class="card"><div class="t"><span>Телефон</span><span>${esc(p.phone)}</span></div><div class="s">${esc(p.city)} · ПИН •••• ${esc((DS.reg.f.pin||'').slice(-4))}</div></div>
  <div class="card"><div class="t"><span>Документы</span><span class="ok">Проверены</span></div><div class="s">Водительское удостоверение · техпаспорт · фото машины</div></div>
- <div class="card"><div class="t"><span>Условия</span></div><div class="s">Комиссия ГРУЗ24 — 10% от суммы заказа, списывается с баланса при принятии. Минимальный баланс для работы — ${MINBAL} с.</div></div>
+ <div class="card"><div class="t"><span>Условия</span></div><div class="s">Комиссия ГРУЗ24 — ${FEETXT}, списывается с баланса при принятии. Минимальный баланс для работы — ${MINBAL} с.</div></div>
  ${window.GRUZ24_ROLE?'':`<button class="chip" data-role="client" style="width:100%;margin:4px 0 8px">Перейти в приложение клиента</button>`}
  <button class="chip" data-dact="logout" style="width:100%;margin:0 0 8px;color:var(--mut)">Выйти из аккаунта водителя</button>${linkNote()}`}
 // ---------- driver sign-up: phone + SMS code, person, truck, documents, terms, review ----------
@@ -567,7 +568,7 @@ function regView(){const R=DS.reg,f=R.f,n=R.step,bar=`<div class="rbar">${RSTEPS
  const inp=(k,l,ph,ex)=>`<label class="fld">${l}<input data-rf="${k}" value="${esc(f[k]||'')}" placeholder="${ph}" ${ex||''}></label>`;
  const next=(t,a)=>`<div class="gobar"><button class="go" data-reg="${a||'next'}"><span>${t}</span><span aria-hidden="true">→</span></button>${n?'<button class="chip" data-reg="back" style="width:100%;margin-top:6px">Назад</button>':''}</div>`;
  if(R.status==='review')return `${G}<h3>Документы на проверке</h3><div class="radar">${truckSvg(DS.prof.truck,true)}</div><p class="note" style="font-size:14px">Проверяем данные и фото документов. Обычно это занимает до 30 минут — пришлём уведомление.</p><div class="note">В прототипе проверка проходит автоматически через несколько секунд</div>`;
- if(n===0)return `${G}<h3>Регистрация водителя</h3><div class="card"><div class="s">Заказы на щебень, песок и грунт рядом с вами · оплату получаете от клиента · комиссия сервиса 10% с заказа</div></div>${bar}
+ if(n===0)return `${G}<h3>Регистрация водителя</h3><div class="card"><div class="s">Заказы на щебень, песок и грунт рядом с вами · оплату получаете от клиента · комиссия сервиса 500–1 000 с с заказа</div></div>${bar}
   ${inp('phone','Номер телефона','+996 555 123 456','type="tel" inputmode="tel" autocomplete="tel"')}${next('Получить код','code')}`;
  if(n===1)return `${G}<h3>Введите код из SMS</h3>${bar}<div class="s" style="color:var(--mut);font-size:13px;margin-bottom:6px">Отправили на ${esc(f.phone||'')}</div>
   ${inp('code','Код','••••','inputmode="numeric" autocomplete="one-time-code" maxlength="4"')}<div class="note">В прототипе SMS не отправляется · код: 1234</div>${next('Подтвердить','verify')}`;
@@ -578,7 +579,7 @@ function regView(){const R=DS.reg,f=R.f,n=R.step,bar=`<div class="rbar">${RSTEPS
  if(n===4){const D=[['lic','Водительское удостоверение','обе стороны'],['tech','Техпаспорт машины','свидетельство о регистрации'],['car','Фото машины','спереди, чтобы был виден номер'],['self','Ваше фото','селфи для профиля']];
   return `${G}<h3>Фото документов</h3>${bar}${D.map(([k,l,h])=>`<label class="doc ${R.docs[k]?'got':''}"><input type="file" accept="image/*" capture="environment" data-doc="${k}" hidden><span class="di">${R.docs[k]?'✓':'+'}</span><span><b>${l}</b><small>${R.docs[k]?esc(R.docs[k]):h}</small></span></label>`).join('')}
   <div class="note">Фото видят только сотрудники проверки</div>${next('Далее')}`}
- return `${G}<h3>Условия работы</h3>${bar}<div class="card"><div class="s" style="color:var(--ink);font-size:14px;line-height:1.5">• Комиссия ГРУЗ24 — <b>10% от суммы каждого заказа</b>.<br>• Комиссия списывается с баланса в момент принятия заказа.<br>• Чтобы принимать заказы, пополните баланс (минимум ${MINBAL} с): Элсом, MBank, О!Деньги, карта или терминал.<br>• Оплату за заказ получаете от клиента.<br>• Если клиент отменит заказ или вы откажетесь до погрузки — комиссия вернётся.</div></div>
+ return `${G}<h3>Условия работы</h3>${bar}<div class="card"><div class="s" style="color:var(--ink);font-size:14px;line-height:1.5">• Комиссия ГРУЗ24 — <b>7% от суммы заказа, но не меньше 500 и не больше 1 000 с</b>.<br>• Комиссия списывается с баланса в момент принятия заказа.<br>• Чтобы принимать заказы, пополните баланс (минимум ${MINBAL} с): Элсом, MBank, О!Деньги, карта или терминал.<br>• Оплату за заказ получаете от клиента.<br>• Если клиент отменит заказ или вы откажетесь до погрузки — комиссия вернётся.</div></div>
   <label class="agree"><input type="checkbox" data-rf="agree" ${f.agree?'checked':''}> Принимаю условия и договор оферты</label>${next('Отправить на проверку','submit')}`}
 function regAct(a){const R=DS.reg,f=R.f;const bad=m=>{toast(m);return false};const digits=v=>String(v||'').replace(/\D/g,'');
  if(a==='back'){R.step=Math.max(0,R.step-1);saveDS();render();return}
