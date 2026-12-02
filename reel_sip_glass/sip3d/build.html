@@ -43,10 +43,10 @@ const plankMap=tex(PLANK),plankBump=tex(PLANK,false);
 const ROOF=(()=>{const[c,g]=cnv(512,512);g.fillStyle='#2f3337';g.fillRect(0,0,512,512);noise(g,512,512,4000,['#3a3f44','#272a2e'],1,2,.2,.5);
  return c})();
 const roofMap=tex(ROOF),roofBump=tex(ROOF,false);
-const GRASS=(()=>{const[c,g]=cnv(1024,1024);g.fillStyle='#566f33';g.fillRect(0,0,1024,1024);
- for(let s of [160,70,28]){for(let i=0;i<(1024/s)**2*3;i++){g.globalAlpha=R(.08,.22);g.fillStyle=['#6f8a3c','#4b6229','#7c9246','#8c8f4a','#3f5523'][Math.floor(rnd()*5)];g.beginPath();g.arc(R(0,1024),R(0,1024),R(s*.3,s),0,7);g.fill()}}
- g.globalAlpha=1;for(let i=0;i<60000;i++){g.strokeStyle=['#7d9a45','#516b2c','#9aa858','#3d521f','#a09a5c'][Math.floor(rnd()*5)];g.globalAlpha=R(.3,.8);g.lineWidth=R(.6,1.4);const x=R(0,1024),y=R(0,1024);g.beginPath();g.moveTo(x,y);g.lineTo(x+R(-2,2),y-R(3,9));g.stroke()}g.globalAlpha=1;return c})();
-const grassMap=tex(GRASS,true,[150,150]),grassBump=tex(GRASS,false,[150,150]);
+const GRASS=(()=>{const[c,g]=cnv(1024,1024);g.fillStyle='#6a7638';g.fillRect(0,0,1024,1024);
+ for(let s of [160,70,28]){for(let i=0;i<(1024/s)**2*3;i++){g.globalAlpha=R(.08,.22);g.fillStyle=['#7d8a42','#58642c','#8f9150','#a19a5c','#4d5a26'][Math.floor(rnd()*5)];g.beginPath();g.arc(R(0,1024),R(0,1024),R(s*.3,s),0,7);g.fill()}}
+ g.globalAlpha=1;for(let i=0;i<60000;i++){g.strokeStyle=['#8a9a4a','#5a6930','#aaa866','#46552a','#b3a66a'][Math.floor(rnd()*5)];g.globalAlpha=R(.3,.8);g.lineWidth=R(.6,1.4);const x=R(0,1024),y=R(0,1024);g.beginPath();g.moveTo(x,y);g.lineTo(x+R(-2,2),y-R(3,9));g.stroke()}g.globalAlpha=1;return c})();
+const grassMap=tex(GRASS,true,[320,320]),grassBump=tex(GRASS,false,[320,320]);
 const DIRT=(()=>{const[c,g]=cnv(512,512);const gr=g.createRadialGradient(256,256,120,256,256,256);g.fillStyle='#7b6650';g.fillRect(0,0,512,512);noise(g,512,512,20000,['#6a5642','#8c775f','#5b4a38','#9a8a74'],1,4,.25,.7);
  const[m,mg]=cnv(512,512);const rg=mg.createRadialGradient(256,256,150,256,256,256);rg.addColorStop(0,'#fff');rg.addColorStop(1,'#000');mg.fillStyle=rg;mg.fillRect(0,0,512,512);noise(mg,512,512,3000,['#000'],2,10,.1,.4);return[c,m]})();
 const dirtMap=tex(DIRT[0]),dirtAlpha=tex(DIRT[1],false);
@@ -59,7 +59,7 @@ const sky=new Sky();sky.scale.setScalar(45000);const su=sky.material.uniforms;su
 const sunDir=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(90-24),THREE.MathUtils.degToRad(-38));su.sunPosition.value.copy(sunDir);scene.add(sky);
 const pm=new THREE.PMREMGenerator(renderer);const envScene=new THREE.Scene();const sky2=new Sky();sky2.scale.setScalar(1000);sky2.material.uniforms.sunPosition.value.copy(sunDir);for(const k of ['turbidity','rayleigh','mieCoefficient','mieDirectionalG'])sky2.material.uniforms[k].value=su[k].value;envScene.add(sky2);
 scene.environment=pm.fromScene(envScene).texture;
-scene.fog=PLATE?new THREE.Fog(FOGC,250,2600):new THREE.Fog(0xbfcfe0,1500,60000);if(PLATE)sky.visible=false;
+scene.fog=PLATE?new THREE.Fog(FOGC,380,3600):new THREE.Fog(0xbfcfe0,1500,60000);if(PLATE)sky.visible=false;
 const sun=new THREE.DirectionalLight(0xffe2bc,3.4);sun.position.copy(sunDir).multiplyScalar(60);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);const sc=sun.shadow.camera;sc.left=-22;sc.right=22;sc.top=22;sc.bottom=-22;sc.near=1;sc.far=160;sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;sun.shadow.radius=3;scene.add(sun);
 scene.add(new THREE.HemisphereLight(0xcfe0f2,0x5a5030,.35));
 // ground + construction dirt patch
@@ -83,9 +83,9 @@ function fbm(x,y){let s=0,a=.5,f=1;for(let i=0;i<6;i++){s+=a*vn(x*f,y*f);a*=.5;f
  const merge=(arr)=>{let pos=[],nor=[];for(const g of arr){const gg=g.toNonIndexed();pos.push(...gg.attributes.position.array);nor.push(...gg.attributes.normal.array)}const out=new THREE.BufferGeometry();out.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));out.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));return out};
  const crown=merge(geos);const N=170;const im=new THREE.InstancedMesh(crown,new THREE.MeshStandardMaterial({color:0x1d3522,roughness:.95,side:THREE.DoubleSide}),N);const it=new THREE.InstancedMesh(tr,new THREE.MeshStandardMaterial({color:0x4a3524,roughness:1}),N);
  const M=new THREE.Matrix4(),Qn=new THREE.Quaternion(),S=new THREE.Vector3(),P=new THREE.Vector3();const C=new THREE.Color();
- for(let i=0;i<N;i++){let a,r;do{a=R(0,Math.PI*2);r=i<40?R(22,60):R(60,420)}while(Math.cos(a)>.55&&Math.sin(a)>-.2&&r<70);
+ for(let i=0;i<N;i++){let a,r;do{a=R(0,Math.PI*2);r=i<45?R(24,70):R(70,260)}while(Math.cos(a)>.55&&Math.sin(a)>-.2&&r<70);
   P.set(Math.sin(a)*r,0,-Math.cos(a)*r);const s=R(.75,1.5);S.set(s,s*R(.9,1.25),s);Qn.setFromAxisAngle(new THREE.Vector3(0,1,0),R(0,6));M.compose(P,Qn,S);im.setMatrixAt(i,M);it.setMatrixAt(i,M);C.setHSL(.36,R(.25,.4),R(.13,.2));im.setColorAt(i,C)}
- im.castShadow=it.castShadow=true;im.receiveShadow=true;scene.add(im,it)}
+ im.castShadow=it.castShadow=true;im.receiveShadow=true;if(!PLATE)scene.add(im,it)}
 // ---------- materials ----------
 const mOSB=new THREE.MeshStandardMaterial({map:osbMap,bumpMap:osbBump,bumpScale:.5,roughness:.9});
 const mSV=new THREE.MeshStandardMaterial({map:sandV,roughness:.9}),mSH=new THREE.MeshStandardMaterial({map:sandH,roughness:.9});

@@ -1,4 +1,7 @@
 fr/
 plate/*.png
+plate/*.jpg
 s_*.jpg
 chk*.jpg
+render.log
+*.mp4
