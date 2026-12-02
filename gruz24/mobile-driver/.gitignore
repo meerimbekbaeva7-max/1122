@@ -3,3 +3,4 @@ android/app/build/
 android/.gradle/
 ios/App/Pods/
 ios/DerivedData/
+node_modules
