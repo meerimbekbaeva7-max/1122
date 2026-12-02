@@ -190,9 +190,9 @@ window.renderAt=function(t){
  deck.forEach((m,i)=>m.visible=t>13.4+i*.05);const L1=ease((t-14.6)/1.2);lamp.intensity=L1*6;lampBox.material.emissiveIntensity=L1*3;lampBox.visible=t>CLAD1;
  dirt.material.opacity=1-.55*ease((t-13.8)/2);
  // camera: slow cinematic orbit + push-in, slight handheld drift
- const u=Math.min(1,t/END),e=u*u*(3-2*u);const phi=THREE.MathUtils.degToRad(-32+52*e),r=22-5.5*e,hh=4.4+1.2*Math.sin(e*Math.PI*.9);
+ const u=Math.min(1,t/END),e=u*u*(3-2*u);const phi=THREE.MathUtils.degToRad(-32+52*e),r=32-7*e,hh=7.2+1.6*Math.sin(e*Math.PI*.9);
  const shake=new THREE.Vector3(Math.sin(t*1.7)*.05+Math.sin(t*3.1)*.02,Math.sin(t*2.3)*.035,Math.cos(t*1.3)*.04);
- camera.position.set(Math.sin(phi)*r,hh,Math.cos(phi)*r).add(shake);camera.lookAt(.4,2.6+.3*e,0);
+ camera.position.set(Math.sin(phi)*r,hh,Math.cos(phi)*r).add(shake);camera.lookAt(0,4.2,0);
  if(window.MASK){scene.overrideMaterial=MASKM;const bg=scene.background,fg=scene.fog;scene.background=new THREE.Color(0);scene.fog=null;renderer.toneMapping=THREE.NoToneMapping;renderer.render(scene,camera);scene.overrideMaterial=null;scene.background=bg;scene.fog=fg;renderer.toneMapping=THREE.ACESFilmicToneMapping}else composer.render();
  // camera info for plate tracking: yaw (deg) and horizon row (px)
  const f=new THREE.Vector3();camera.getWorldDirection(f);f.y=0;f.normalize();const hp=camera.position.clone().add(f.clone().multiplyScalar(1e6));hp.y=camera.position.y;hp.project(camera);
