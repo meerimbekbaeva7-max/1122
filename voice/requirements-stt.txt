@@ -1,0 +1,9 @@
+# Сүйлөгөндү текстке айлантуу (faster-whisper + AkylAI-STT-small)
+# Орнотуу: python3 -m venv .venv && .venv/bin/pip install -r voice/requirements-stt.txt
+faster-whisper==1.2.1
+ctranslate2==4.9.3
+# av 16+ менен faster-whisper 1.2.1 иштебейт (metadata_errors катасы)
+av==15.1.0
+# Төмөнкү экөө AkylAI моделин faster-whisper форматына которуу үчүн гана керек
+torch==2.15.0
+transformers==5.27.1
