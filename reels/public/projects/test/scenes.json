@@ -1,0 +1,16 @@
+{
+ "brand": "#f2a20c",
+ "audio": "mix.wav",
+ "voice_delay": 0.3,
+ "sub_words": 4,
+ "replace": {"zakaz": "заказ", "talbina": "тальбина"},
+ "scenes": [
+  {"img": "img/01.jpg", "from": 0, "motion": "in", "title": "Көптөн бери үй салууну пландап жүрөсүзбү?"},
+  {"img": "img/02.jpg", "from": "Бирок кымбат", "motion": "out", "title": {"say": "кымбат узак муздак", "show": "Кымбат? Узак? Муздак?"}},
+  {"img": "img/03.jpg", "from": "Чечими бар", "motion": "in", "title": "SIP-панелден үй"},
+  {"img": "img/04.jpg", "from": "Бир айда", "motion": "left", "title": {"say": "Бир айда салынат", "show": "1 айда салынат"}},
+  {"img": "img/05.jpg", "from": "Бир чарчы метри", "motion": "out", "title": {"say": "үч жүз элүү доллардан", "show": "350 $ / м²"}},
+  {"img": "img/06.jpg", "from": "Бөлүп төлөө", "motion": "in", "title": "Бөлүп төлөө бар"}
+ ],
+ "end": {"from": "Азыр жазыңыз", "bg": "img/paper.jpg", "product": "img/product.png", "cta": "0502 405 405", "sub": "WhatsApp · @dvorpro.kg"}
+}

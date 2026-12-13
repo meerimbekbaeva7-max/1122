@@ -1,0 +1,5 @@
+out/
+node_modules/
+public/projects/*/voice/
+public/projects/*/*.wav
+public/projects/*/*.mp3
