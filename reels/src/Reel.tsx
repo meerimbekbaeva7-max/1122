@@ -69,7 +69,7 @@ const EndView: React.FC<{e: EndCard; brand: string}> = ({e, brand}) => {
       {e.product ? <Img src={staticFile(e.product)} style={{position: 'absolute', left: '50%', top: 470, width: 640, transform: `translate(-50%, ${(1 - fly) * 900}px) rotate(${(1 - fly) * -12}deg)`, filter: 'drop-shadow(0 40px 50px rgba(0,0,0,.35))'}} /> : null}
       <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: SAFE.bottom - 330, textAlign: 'center', opacity: txt, transform: `translateY(${(1 - txt) * 40}px)`}}>
         <div style={{display: 'inline-block', background: accent, color: '#fff', fontFamily: 'ReelBlack', fontSize: 76, padding: '18px 40px', borderRadius: 28, boxShadow: '0 12px 30px rgba(0,0,0,.25)'}}>{e.cta}</div>
-        {e.sub ? <div style={{marginTop: 22, fontFamily: 'ReelBold', fontSize: 46, color: '#1d1d1f'}}>{e.sub}</div> : null}
+        {e.sub ? <div style={{marginTop: 22, fontFamily: 'ReelBold', fontSize: 46, color: e.subColor || '#1d1d1f'}}>{e.sub}</div> : null}
       </div>
     </AbsoluteFill>
   );

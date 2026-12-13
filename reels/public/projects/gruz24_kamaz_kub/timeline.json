@@ -1,0 +1,449 @@
+{
+ "duration": 26.8,
+ "audio": "projects/gruz24_kamaz_kub/music.wav",
+ "brandColor": "#f2a20c",
+ "safeZone": false,
+ "scenes": [
+  {
+   "src": "projects/gruz24_kamaz_kub/img/01.jpg",
+   "start": 0,
+   "end": 3.2,
+   "motion": "in",
+   "focusY": 0.5
+  },
+  {
+   "src": "projects/gruz24_kamaz_kub/img/02.jpg",
+   "start": 3.2,
+   "end": 7.2,
+   "motion": "out",
+   "focusY": 0.5
+  },
+  {
+   "src": "projects/gruz24_kamaz_kub/img/03.jpg",
+   "start": 7.2,
+   "end": 11.2,
+   "motion": "in",
+   "focusY": 0.5
+  },
+  {
+   "src": "projects/gruz24_kamaz_kub/img/04.jpg",
+   "start": 11.2,
+   "end": 15.2,
+   "motion": "out",
+   "focusY": 0.5
+  },
+  {
+   "src": "projects/gruz24_kamaz_kub/img/05.jpg",
+   "start": 15.2,
+   "end": 19.4,
+   "motion": "in",
+   "focusY": 0.5
+  },
+  {
+   "src": "projects/gruz24_kamaz_kub/img/06.jpg",
+   "start": 19.4,
+   "end": 23.4,
+   "motion": "up",
+   "focusY": 0.5
+  }
+ ],
+ "titles": [
+  {
+   "words": [
+    {
+     "text": "КамАЗга",
+     "start": 0.25,
+     "end": 0.55
+    },
+    {
+     "text": "канча",
+     "start": 0.53,
+     "end": 0.83
+    },
+    {
+     "text": "куб",
+     "start": 0.81,
+     "end": 1.11
+    },
+    {
+     "text": "батат?",
+     "start": 1.09,
+     "end": 1.39
+    }
+   ],
+   "end": 3.2
+  },
+  {
+   "words": [
+    {
+     "text": "15 т",
+     "start": 3.45,
+     "end": 3.75
+    },
+    {
+     "text": "щебень",
+     "start": 3.73,
+     "end": 4.03
+    },
+    {
+     "text": "≈",
+     "start": 4.01,
+     "end": 4.31
+    },
+    {
+     "text": "10 куб",
+     "start": 4.29,
+     "end": 4.59
+    }
+   ],
+   "end": 7.2
+  },
+  {
+   "words": [
+    {
+     "text": "15 т",
+     "start": 7.45,
+     "end": 7.75
+    },
+    {
+     "text": "кум",
+     "start": 7.73,
+     "end": 8.03
+    },
+    {
+     "text": "≈",
+     "start": 8.01,
+     "end": 8.31
+    },
+    {
+     "text": "9 куб",
+     "start": 8.29,
+     "end": 8.59
+    }
+   ],
+   "end": 11.2
+  },
+  {
+   "words": [
+    {
+     "text": "15 т",
+     "start": 11.45,
+     "end": 11.75
+    },
+    {
+     "text": "топурак",
+     "start": 11.73,
+     "end": 12.03
+    },
+    {
+     "text": "≈",
+     "start": 12.01,
+     "end": 12.31
+    },
+    {
+     "text": "11 куб",
+     "start": 12.29,
+     "end": 12.59
+    }
+   ],
+   "end": 15.2
+  },
+  {
+   "words": [
+    {
+     "text": "Тонна",
+     "start": 15.45,
+     "end": 15.75
+    },
+    {
+     "text": "менен",
+     "start": 15.73,
+     "end": 16.03
+    },
+    {
+     "text": "заказ",
+     "start": 16.01,
+     "end": 16.31
+    },
+    {
+     "text": "кылыңыз",
+     "start": 16.29,
+     "end": 16.59
+    }
+   ],
+   "end": 19.4
+  },
+  {
+   "words": [
+    {
+     "text": "1 куб",
+     "start": 19.65,
+     "end": 19.95
+    },
+    {
+     "text": "бетонго",
+     "start": 19.93,
+     "end": 20.23
+    },
+    {
+     "text": "канча",
+     "start": 20.21,
+     "end": 20.51
+    },
+    {
+     "text": "керек?",
+     "start": 20.49,
+     "end": 20.79
+    }
+   ],
+   "end": 23.4
+  }
+ ],
+ "subtitles": [
+  {
+   "words": [
+    {
+     "text": "Жооп",
+     "start": 0.9,
+     "end": 1.34
+    },
+    {
+     "text": "сизди",
+     "start": 1.34,
+     "end": 1.78
+    },
+    {
+     "text": "таң",
+     "start": 1.78,
+     "end": 2.22
+    },
+    {
+     "text": "калтырышы",
+     "start": 2.22,
+     "end": 2.66
+    },
+    {
+     "text": "мүмкүн",
+     "start": 2.66,
+     "end": 3.1
+    }
+   ],
+   "start": 0.9,
+   "end": 3.1
+  },
+  {
+   "words": [
+    {
+     "text": "шагыл",
+     "start": 4.6,
+     "end": 5.0
+    },
+    {
+     "text": "1",
+     "start": 5.0,
+     "end": 5.4
+    },
+    {
+     "text": "куб",
+     "start": 5.4,
+     "end": 5.8
+    },
+    {
+     "text": "≈",
+     "start": 5.8,
+     "end": 6.2
+    },
+    {
+     "text": "1,5",
+     "start": 6.2,
+     "end": 6.6
+    },
+    {
+     "text": "тонна",
+     "start": 6.6,
+     "end": 7.0
+    }
+   ],
+   "start": 4.6,
+   "end": 7.0
+  },
+  {
+   "words": [
+    {
+     "text": "кум",
+     "start": 8.6,
+     "end": 9.0
+    },
+    {
+     "text": "1",
+     "start": 9.0,
+     "end": 9.4
+    },
+    {
+     "text": "куб",
+     "start": 9.4,
+     "end": 9.8
+    },
+    {
+     "text": "≈",
+     "start": 9.8,
+     "end": 10.2
+    },
+    {
+     "text": "1,6",
+     "start": 10.2,
+     "end": 10.6
+    },
+    {
+     "text": "тонна",
+     "start": 10.6,
+     "end": 11.0
+    }
+   ],
+   "start": 8.6,
+   "end": 11.0
+  },
+  {
+   "words": [
+    {
+     "text": "топурак",
+     "start": 12.6,
+     "end": 13.0
+    },
+    {
+     "text": "1",
+     "start": 13.0,
+     "end": 13.4
+    },
+    {
+     "text": "куб",
+     "start": 13.4,
+     "end": 13.8
+    },
+    {
+     "text": "≈",
+     "start": 13.8,
+     "end": 14.2
+    },
+    {
+     "text": "1,3",
+     "start": 14.2,
+     "end": 14.6
+    },
+    {
+     "text": "тонна",
+     "start": 14.6,
+     "end": 15.0
+    }
+   ],
+   "start": 12.6,
+   "end": 15.0
+  },
+  {
+   "words": [
+    {
+     "text": "накладнойду",
+     "start": 16.4,
+     "end": 17.1
+    },
+    {
+     "text": "сураңыз:",
+     "start": 17.1,
+     "end": 17.8
+    },
+    {
+     "text": "салмагы",
+     "start": 17.8,
+     "end": 18.5
+    },
+    {
+     "text": "жазылсын",
+     "start": 18.5,
+     "end": 19.2
+    }
+   ],
+   "start": 16.4,
+   "end": 19.2
+  },
+  {
+   "words": [
+    {
+     "text": "шагыл",
+     "start": 20.8,
+     "end": 20.98
+    },
+    {
+     "text": "≈",
+     "start": 20.98,
+     "end": 21.17
+    },
+    {
+     "text": "1,2",
+     "start": 21.17,
+     "end": 21.35
+    },
+    {
+     "text": "т",
+     "start": 21.35,
+     "end": 21.54
+    },
+    {
+     "text": "·",
+     "start": 21.54,
+     "end": 21.72
+    },
+    {
+     "text": "кум",
+     "start": 21.72,
+     "end": 21.91
+    },
+    {
+     "text": "≈",
+     "start": 21.91,
+     "end": 22.09
+    },
+    {
+     "text": "0,8",
+     "start": 22.09,
+     "end": 22.28
+    },
+    {
+     "text": "т",
+     "start": 22.28,
+     "end": 22.46
+    },
+    {
+     "text": "·",
+     "start": 22.46,
+     "end": 22.65
+    },
+    {
+     "text": "цемент",
+     "start": 22.65,
+     "end": 22.83
+    },
+    {
+     "text": "6–7",
+     "start": 22.83,
+     "end": 23.02
+    },
+    {
+     "text": "мешок",
+     "start": 23.02,
+     "end": 23.2
+    }
+   ],
+   "start": 20.8,
+   "end": 23.2
+  }
+ ],
+ "end": {
+  "start": 23.4,
+  "bg": "projects/gruz24_kamaz_kub/img/paper.jpg",
+  "product": "projects/gruz24_kamaz_kub/img/product.png",
+  "cta": "Сактап коюңуз",
+  "sub": "Курулуш · камазисттер · кызыктуу фактылар",
+  "accent": "#f2a20c",
+  "subColor": "#ffffff"
+ }
+}
